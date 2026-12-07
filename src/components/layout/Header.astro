@@ -1,27 +1,30 @@
 ---
 import Button from '../ui/Button.astro';
+import LangSwitch from '../ui/LangSwitch.astro';
 import MobileMenu from './MobileMenu';
-import { getTranslations, type Lang } from '../../i18n/utils';
+import { getTranslations, localizePath, type Lang } from '../../i18n/utils';
 import { sections, site } from '../../data/site';
 
 type Props = { lang?: Lang };
 
 const { lang = 'es' } = Astro.props;
 const t = getTranslations(lang);
+const home = localizePath('/', lang);
+const anchor = (id: string) => `${home}#${id}`;
 
 const links = [
-  { href: `/#${sections.projects}`, label: t.nav.projects },
-  { href: `/#${sections.framework}`, label: t.nav.framework },
-  { href: `/#${sections.about}`, label: t.nav.about },
-  { href: `/#${sections.contact}`, label: t.nav.contact },
+  { href: anchor(sections.projects), label: t.nav.projects },
+  { href: anchor(sections.framework), label: t.nav.framework },
+  { href: anchor(sections.about), label: t.nav.about },
+  { href: anchor(sections.contact), label: t.nav.contact },
 ];
-const cta = { href: `/#${sections.contact}`, label: t.nav.cta };
+const cta = { href: anchor(sections.contact), label: t.nav.cta };
 ---
 
 <header class="glass sticky top-0 z-20 rounded-none! border-x-0! border-t-0! px-[18px] py-3.5 md:px-6">
   <div class="mx-auto flex max-w-[1200px] items-center justify-between gap-4">
-    <a href="/" class="flex min-h-11 items-center gap-2.5 no-underline">
-      <span aria-hidden="true" class="gloss inline-block size-[26px] rounded-full md:size-8"></span>
+    <a href={home} class="flex min-h-11 items-center gap-2.5 no-underline">
+      <span aria-hidden="true" class="gloss inline-block size-[26px] shrink-0 rounded-full md:size-8"></span>
       <span class="font-display text-base font-extrabold text-bosque md:text-lg">{site.name}</span>
     </a>
 
@@ -31,13 +34,18 @@ const cta = { href: `/#${sections.contact}`, label: t.nav.cta };
       </ul>
     </nav>
 
-    <Button href={cta.href} size="sm" class="hidden md:inline-flex">{cta.label}</Button>
-
-    <MobileMenu
-      client:media="(max-width: 767px)"
-      links={links}
-      cta={cta}
-      labels={{ open: t.nav.openMenu, close: t.nav.closeMenu, nav: t.nav.mobileLabel }}
-    />
+    <div class="flex items-center gap-2">
+      <LangSwitch lang={lang} pathname={Astro.url.pathname} />
+      <!-- El display se controla en un contenedor: `hidden` en el Button compite con su `inline-flex` -->
+      <div class="hidden md:block" data-desktop-cta>
+        <Button href={cta.href} size="sm">{cta.label}</Button>
+      </div>
+      <MobileMenu
+        client:media="(max-width: 767px)"
+        links={links}
+        cta={cta}
+        labels={{ open: t.nav.openMenu, close: t.nav.closeMenu, nav: t.nav.mobileLabel }}
+      />
+    </div>
   </div>
 </header>

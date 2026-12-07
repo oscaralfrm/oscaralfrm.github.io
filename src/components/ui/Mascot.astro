@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import analyst1 from '../../assets/mascot/analyst1.png';
+import analyst2 from '../../assets/mascot/analyst2.png';
+import analyst3 from '../../assets/mascot/analyst3.png';
+
+/**
+ * La mascota del portafolio (zorro astronauta), optimizada con <Image /> (WebP + srcset).
+ * - analyst1: jetpack sobre una base de datos → sección Proyectos
+ * - analyst2: con la laptop → hero
+ * - analyst3: volando en horizontal → footer
+ * `alt=""` la marca como decorativa; en el hero va con descripción.
+ */
+export const poses = { analyst1, analyst2, analyst3 } as const;
+export type Pose = keyof typeof poses;
+
+type Props = {
+  pose: Pose;
+  alt: string;
+  /** Ancho máximo al que se muestra, en px CSS. Genera 1x y 2x. */
+  width: number;
+  /** Atributo sizes; por defecto, el ancho fijo. */
+  sizes?: string;
+  priority?: boolean;
+  class?: string;
+};
+
+const { pose, alt, width, sizes, priority = false, class: className } = Astro.props;
+const src = poses[pose];
+const widths = [...new Set([Math.round(width / 2), width, width * 2])].filter((w) => w <= src.width);
+---
+
+<Image
+  src={src}
+  alt={alt}
+  widths={widths}
+  sizes={sizes ?? `${width}px`}
+  format="webp"
+  quality={85}
+  loading={priority ? 'eager' : 'lazy'}
+  fetchpriority={priority ? 'high' : undefined}
+  decoding={priority ? 'sync' : 'async'}
+  data-mascot={pose}
+  class:list={['h-auto select-none', className]}
+  draggable="false"
+/>

@@ -46,6 +46,12 @@ describe('<MobileMenu />', () => {
     expect(screen.getByRole('link', { name: 'Contactar' })).toHaveClass('gloss');
   });
 
+  it('el panel es casi opaco para que no se lea el contenido de abajo', async () => {
+    const { user, button } = setup();
+    await user.click(button);
+    expect(screen.getByRole('navigation')).toHaveClass('bg-white/95!');
+  });
+
   it('cierra con un segundo click', async () => {
     const { user, button } = setup();
     await user.click(button);

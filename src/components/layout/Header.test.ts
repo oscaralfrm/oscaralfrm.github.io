@@ -2,23 +2,31 @@ import { describe, expect, it } from 'vitest';
 import { axeViolations, renderAstro } from '../../../tests/helpers/render-astro';
 import Header from './Header.astro';
 
-describe('<Header />', () => {
-  it('es un banner sticky de vidrio', async () => {
-    const { root } = await renderAstro(Header);
-    const header = root.querySelector('header')!;
-    expect(header).toHaveClass('glass', 'sticky', 'top-0');
+const render = (lang: 'es' | 'en' = 'es') =>
+  renderAstro(Header, {
+    props: { lang },
+    request: new Request(`https://oscaralfrm.github.io${lang === 'en' ? '/en/' : '/'}`),
   });
 
-  it('el logo enlaza a la home y el círculo es decorativo', async () => {
-    const { root } = await renderAstro(Header);
-    const logo = root.querySelector('header > div > a')!;
+describe('<Header />', () => {
+  it('es un banner sticky de vidrio', async () => {
+    const { root } = await render();
+    expect(root.querySelector('header')).toHaveClass('glass', 'sticky', 'top-0');
+  });
+
+  it('el logo enlaza a la home del idioma y el círculo es decorativo', async () => {
+    const es = await render('es');
+    const logo = es.root.querySelector('header > div > a')!;
     expect(logo).toHaveAttribute('href', '/');
     expect(logo).toHaveTextContent('Oscar Romero');
     expect(logo.querySelector('.gloss')).toHaveAttribute('aria-hidden', 'true');
+
+    const en = await render('en');
+    expect(en.root.querySelector('header > div > a')).toHaveAttribute('href', '/en/');
   });
 
   it('la navegación principal tiene las 4 secciones en orden', async () => {
-    const { root } = await renderAstro(Header);
+    const { root } = await render();
     const nav = root.querySelector('nav[aria-label="Principal"]')!;
     const links = [...nav.querySelectorAll('a')].map((a) => [a.textContent, a.getAttribute('href')]);
     expect(links).toEqual([
@@ -29,24 +37,51 @@ describe('<Header />', () => {
     ]);
   });
 
+  it('en inglés traduce la navegación y prefija las rutas con /en/', async () => {
+    const { root } = await render('en');
+    const nav = root.querySelector('nav[aria-label="Main"]')!;
+    const links = [...nav.querySelectorAll('a')].map((a) => [a.textContent, a.getAttribute('href')]);
+    expect(links).toEqual([
+      ['Projects', '/en/#proyectos'],
+      ['How I work', '/en/#marco'],
+      ['About me', '/en/#sobre-mi'],
+      ['Contact', '/en/#contacto'],
+    ]);
+  });
+
+  it('el selector de idioma apunta a la otra versión de la página actual', async () => {
+    const es = await render('es');
+    expect(es.root.querySelector('[data-lang-switch]')).toHaveAttribute('href', '/en/');
+    const en = await render('en');
+    expect(en.root.querySelector('[data-lang-switch]')).toHaveAttribute('href', '/');
+  });
+
   it('la nav de escritorio y el CTA se ocultan en mobile', async () => {
-    const { root } = await renderAstro(Header);
+    const { root } = await render();
     expect(root.querySelector('nav[aria-label="Principal"]')).toHaveClass('hidden', 'md:block');
-    const cta = [...root.querySelectorAll('a')].find((a) => a.textContent?.trim() === 'Contactar')!;
-    expect(cta).toHaveClass('gloss', 'hidden', 'md:inline-flex');
+    const wrapper = root.querySelector('[data-desktop-cta]')!;
+    expect(wrapper).toHaveClass('hidden', 'md:block');
+    expect(wrapper.querySelector('a')).toHaveTextContent('Contactar');
+    expect(wrapper.querySelector('a')).toHaveClass('gloss');
+  });
+
+  it('nunca le pasa utilidades de display a un Button (chocan con su inline-flex)', async () => {
+    const { root } = await render();
+    root.querySelectorAll('a[data-variant], button[data-variant]').forEach((el) => {
+      expect(el.className).not.toMatch(/(^|\s)(md:|sm:|lg:)?(hidden|block)(\s|$)/);
+    });
   });
 
   it('incluye el menú mobile como isla hidratada solo en pantallas chicas', async () => {
-    const { root } = await renderAstro(Header);
+    const { root } = await render('en');
     const island = root.querySelector('astro-island')!;
-    expect(island).not.toBeNull();
     expect(island.getAttribute('client')).toBe('media');
     expect(island.getAttribute('opts')).toContain('(max-width: 767px)');
-    expect(island.querySelector('button')).toHaveAttribute('aria-label', 'Abrir menú');
+    expect(island.querySelector('button')).toHaveAttribute('aria-label', 'Open menu');
   });
 
-  it('no tiene violaciones de accesibilidad', async () => {
-    const { html } = await renderAstro(Header);
+  it.each(['es', 'en'] as const)('no tiene violaciones de accesibilidad (%s)', async (lang) => {
+    const { html } = await render(lang);
     expect(await axeViolations(html)).toEqual([]);
   });
 });

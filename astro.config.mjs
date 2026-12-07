@@ -9,7 +9,13 @@ import tailwindcss from '@tailwindcss/vite';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://oscaralfrm.github.io',
-  integrations: [react(), mdx(), sitemap()],
+  integrations: [
+    react(),
+    mdx(),
+    sitemap({
+      i18n: { defaultLocale: 'es', locales: { es: 'es-AR', en: 'en-US' } },
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

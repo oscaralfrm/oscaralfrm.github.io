@@ -19,9 +19,19 @@ describe('<Footer />', () => {
     expect(link).toHaveAttribute('href', 'https://github.com/oscaralfrm');
   });
 
-  it('muestra con qué está hecho el sitio', async () => {
+  it('muestra con qué está hecho el sitio, en el idioma pedido', async () => {
+    const es = await renderAstro(Footer);
+    expect(es.root.querySelector('footer')).toHaveTextContent('Hecho con Astro + React · GitHub Pages');
+    const en = await renderAstro(Footer, { props: { lang: 'en' } });
+    expect(en.root.querySelector('footer')).toHaveTextContent('Built with Astro + React · GitHub Pages');
+  });
+
+  it('incluye la mascota volando, decorativa y con carga diferida', async () => {
     const { root } = await renderAstro(Footer);
-    expect(root.querySelector('footer')).toHaveTextContent('Hecho con Astro + React · GitHub Pages');
+    const img = root.querySelector('[data-footer-art] img')!;
+    expect(img).toHaveAttribute('data-mascot', 'analyst3');
+    expect(img).toHaveAttribute('alt', '');
+    expect(img).toHaveAttribute('loading', 'lazy');
   });
 
   it('no tiene violaciones de accesibilidad', async () => {

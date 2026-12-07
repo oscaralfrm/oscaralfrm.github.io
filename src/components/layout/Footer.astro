@@ -1,4 +1,5 @@
 ---
+import Mascot from '../ui/Mascot.astro';
 import { getTranslations, type Lang } from '../../i18n/utils';
 import { site } from '../../data/site';
 
@@ -9,7 +10,12 @@ const t = getTranslations(lang);
 const year = new Date().getFullYear();
 ---
 
-<footer class="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-3 px-6 pb-10 pt-8 text-sm text-musgo">
-  <span>© {year} {site.name} · <a href={site.github} class="text-musgo">{site.handle}</a></span>
-  <span class="font-mono">{t.footer.builtWith}</span>
+<footer class="mx-auto max-w-[1200px] px-6 pb-10 pt-6">
+  <div class="flex justify-end" data-footer-art>
+    <Mascot pose="analyst3" alt="" width={320} class="w-[220px] md:w-[320px]" />
+  </div>
+  <div class="mt-2 flex flex-wrap justify-between gap-3 border-t border-bosque/10 pt-6 text-sm text-musgo">
+    <span>© {year} {site.name} · <a href={site.github} class="text-musgo">{site.handle}</a></span>
+    <span class="font-mono">{t.footer.builtWith}</span>
+  </div>
 </footer>

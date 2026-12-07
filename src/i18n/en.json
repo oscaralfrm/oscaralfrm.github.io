@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "title": "Oscar Romero · Data analytics and data science",
+    "description": "Oscar Romero's portfolio: data analysis, machine learning and visualization projects, each framed as a question worth answering."
+  },
+  "a11y": {
+    "skipToContent": "Skip to content"
+  },
+  "lang": {
+    "switchName": "English"
+  },
+  "nav": {
+    "label": "Main",
+    "mobileLabel": "Menu",
+    "home": "Home",
+    "projects": "Projects",
+    "framework": "How I work",
+    "about": "About me",
+    "contact": "Contact",
+    "cta": "Get in touch",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "hero": {
+    "status": "Open to internships and entry-level roles · Córdoba / Remote",
+    "statusShort": "Open to internships · Remote",
+    "titleStart": "Data for decisions that make",
+    "titleAccent": "things better",
+    "lead": "I'm Oscar, a final-year Information Systems Engineering student at UTN FRC. I analyze data, build models and develop software so that information reaches decision-makers clearly.",
+    "ctaProjects": "See projects",
+    "ctaCv": "Download résumé",
+    "stackLabel": "Main stack",
+    "mascotAlt": "The portfolio mascot: an astronaut fox analyzing data clusters on a laptop"
+  },
+  "notebook": {
+    "chartLabel": "Illustrative line chart: one series rises steadily while a dashed one follows below",
+    "caption": "Illustrative preview"
+  },
+  "footer": {
+    "builtWith": "Built with Astro + React · GitHub Pages"
+  }
+}

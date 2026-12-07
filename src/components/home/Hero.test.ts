@@ -3,7 +3,9 @@ import { axeViolations, renderAstro } from '../../../tests/helpers/render-astro'
 import { site } from '../../data/site';
 import Hero from './Hero.astro';
 
-const render = () => renderAstro(Hero);
+const render = (lang: 'es' | 'en' = 'es') => renderAstro(Hero, { props: { lang } });
+const linkByText = (root: HTMLElement, text: string) =>
+  [...root.querySelectorAll('a')].find((a) => a.textContent?.includes(text))!;
 
 describe('<Hero />', () => {
   it('es la sección #inicio, etiquetada por su H1', async () => {
@@ -31,11 +33,11 @@ describe('<Hero />', () => {
 
   it('tiene 2 CTAs: proyectos (gloss, principal) y CV (glass, descarga)', async () => {
     const { root } = await render();
-    const projects = [...root.querySelectorAll('a')].find((a) => a.textContent?.includes('Ver proyectos'))!;
-    const cv = [...root.querySelectorAll('a')].find((a) => a.textContent?.includes('Descargar CV'))!;
+    const projects = linkByText(root, 'Ver proyectos');
+    const cv = linkByText(root, 'Descargar CV');
     expect(projects).toHaveAttribute('href', '#proyectos');
     expect(projects).toHaveClass('gloss');
-    expect(cv).toHaveAttribute('href', site.cv);
+    expect(cv).toHaveAttribute('href', site.cv.es);
     expect(cv).toHaveAttribute('download');
     expect(cv).toHaveClass('glass');
     // Brillo solo en la acción principal (§4.4)
@@ -48,7 +50,16 @@ describe('<Hero />', () => {
     expect([...list.querySelectorAll('li')].map((li) => li.textContent?.trim())).toEqual([...site.stack]);
   });
 
-  it('las burbujas son decorativas y no hay más de 4 visibles por tamaño de pantalla', async () => {
+  it('acompaña el texto con la mascota de la laptop, descrita y con carga prioritaria', async () => {
+    const { root } = await render();
+    const img = root.querySelector('[data-hero-art] img')!;
+    expect(img).toHaveAttribute('data-mascot', 'analyst2');
+    expect(img.getAttribute('alt')).toMatch(/zorro astronauta/i);
+    expect(img).toHaveAttribute('loading', 'eager');
+    expect(img).toHaveAttribute('fetchpriority', 'high');
+  });
+
+  it('las burbujas son decorativas y no hay más de 4 por tamaño de pantalla', async () => {
     const { root } = await render();
     const bubbles = [...root.querySelectorAll('.bubble')];
     bubbles.forEach((b) => expect(b).toHaveAttribute('aria-hidden', 'true'));
@@ -58,21 +69,19 @@ describe('<Hero />', () => {
 
   it('incluye el pasto (una versión por tamaño de pantalla)', async () => {
     const { root } = await render();
-    const waves = root.querySelectorAll('svg[aria-hidden="true"][preserveAspectRatio="none"]');
-    expect(waves).toHaveLength(2);
+    expect(root.querySelectorAll('svg[aria-hidden="true"][preserveAspectRatio="none"]')).toHaveLength(2);
   });
 
-  it('incluye la ventana de notebook con un gráfico accesible (solo escritorio)', async () => {
-    const { root } = await render();
-    const notebook = root.querySelector('[data-notebook]')!;
-    expect(notebook).toHaveClass('hidden', 'md:block');
-    expect(notebook).toHaveTextContent('analisis.ipynb');
-    const chart = notebook.querySelector('svg[role="img"]')!;
-    expect(chart.getAttribute('aria-label')).toMatch(/Gráfico de líneas/);
+  it('en inglés traduce textos, alt de la mascota y descarga el CV en inglés', async () => {
+    const { root } = await render('en');
+    expect(root.querySelector('h1')).toHaveTextContent('Data for decisions that make things better.');
+    expect(root.querySelector('ul[aria-label="Main stack"]')).not.toBeNull();
+    expect(linkByText(root, 'Download résumé')).toHaveAttribute('href', site.cv.en);
+    expect(root.querySelector('[data-hero-art] img')?.getAttribute('alt')).toMatch(/astronaut fox/i);
   });
 
-  it('no tiene violaciones de accesibilidad', async () => {
-    const { html } = await render();
+  it.each(['es', 'en'] as const)('no tiene violaciones de accesibilidad (%s)', async (lang) => {
+    const { html } = await render(lang);
     expect(await axeViolations(html)).toEqual([]);
   });
 });

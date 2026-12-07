@@ -52,7 +52,8 @@ export default function MobileMenu({ links, cta, labels }: Props) {
         id={panelId}
         aria-label={labels.nav}
         hidden={!open}
-        className="glass absolute inset-x-3 top-[calc(100%+8px)] rounded-[20px] p-3"
+        // Casi opaco: con el vidrio normal (55%) el hero se lee a través del menú
+        className="glass absolute inset-x-3 top-[calc(100%+8px)] rounded-[20px] bg-white/95! p-3"
       >
         <ul className="m-0 flex list-none flex-col p-0">
           {links.map((link) => (

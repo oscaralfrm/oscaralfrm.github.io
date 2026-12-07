@@ -6,6 +6,9 @@
   "a11y": {
     "skipToContent": "Saltar al contenido"
   },
+  "lang": {
+    "switchName": "Español"
+  },
   "nav": {
     "label": "Principal",
     "mobileLabel": "Menú",
@@ -23,10 +26,11 @@
     "statusShort": "Abierto a pasantías · Remoto",
     "titleStart": "Datos para decisiones que dejan",
     "titleAccent": "algo mejor",
-    "lead": "Soy Oscar, estudiante de Ingeniería en Sistemas de Información en la UTN FRC. Analizo datos, construyo modelos y desarrollo software para que la información llegue clara a quien tiene que decidir.",
+    "lead": "Soy Oscar, estudiante de último año de Ingeniería en Sistemas de Información en la UTN FRC. Analizo datos, construyo modelos y desarrollo software para que la información llegue clara a quien tiene que decidir.",
     "ctaProjects": "Ver proyectos",
     "ctaCv": "Descargar CV",
-    "stackLabel": "Stack principal"
+    "stackLabel": "Stack principal",
+    "mascotAlt": "La mascota del portafolio: un zorro astronauta que analiza clusters de datos en su laptop"
   },
   "notebook": {
     "chartLabel": "Gráfico de líneas ilustrativo: una serie sube de forma sostenida y otra, punteada, la acompaña más abajo",

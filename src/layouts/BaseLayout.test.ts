@@ -64,6 +64,24 @@ describe('<BaseLayout />', () => {
     expect(document.querySelector('main#contenido h1')).toHaveTextContent('Contenido');
   });
 
+  it('declara las versiones por idioma con hreflang (y x-default en español)', async () => {
+    const { document } = await renderAstro(BaseLayout, { request: request('/proyectos/olist/') });
+    const alt = (hl: string) => document.querySelector(`link[rel="alternate"][hreflang="${hl}"]`)?.getAttribute('href');
+    expect(alt('es')).toBe('https://oscaralfrm.github.io/proyectos/olist/');
+    expect(alt('en')).toBe('https://oscaralfrm.github.io/en/proyectos/olist/');
+    expect(alt('x-default')).toBe('https://oscaralfrm.github.io/proyectos/olist/');
+  });
+
+  it('en inglés usa lang, textos y og:locale en inglés', async () => {
+    const { document } = await renderAstro(BaseLayout, { request: request('/en/'), props: { lang: 'en' } });
+    expect(document.documentElement.lang).toBe('en');
+    expect(document.title).toBe('Oscar Romero · Data analytics and data science');
+    expect(meta(document, 'meta[property="og:locale"]')).toBe('en_US');
+    expect(meta(document, 'meta[property="og:locale:alternate"]')).toBe('es_AR');
+    expect(document.body.firstElementChild).toHaveTextContent('Skip to content');
+    expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute('href', 'https://oscaralfrm.github.io/en/');
+  });
+
   it('no tiene violaciones de accesibilidad', async () => {
     const { html } = await renderAstro(BaseLayout, { request: request(), slots: { default: '<h1>Hola</h1>' } });
     expect(await axeViolations(html)).toEqual([]);

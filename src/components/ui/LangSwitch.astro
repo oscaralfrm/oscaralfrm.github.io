@@ -1,0 +1,30 @@
+---
+import { Languages } from '@lucide/astro';
+import { languages, langs, switchLangPath, type Lang } from '../../i18n/utils';
+
+/**
+ * Enlace a la misma página en el otro idioma.
+ * Texto visible: el código ("EN"); nombre accesible: "EN – English" (contiene el texto visible, WCAG 2.5.3).
+ * `lang` y `hreflang` le avisan al lector de pantalla y al buscador que el destino está en otro idioma.
+ */
+type Props = { lang: Lang; pathname: string; class?: string };
+
+const { lang, pathname, class: className } = Astro.props;
+const target = langs.find((l) => l !== lang)!;
+const href = switchLangPath(pathname, target);
+---
+
+<a
+  href={href}
+  hreflang={target}
+  lang={target}
+  data-lang-switch
+  class:list={[
+    'inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full border border-[#CFE3D2] bg-white px-3.5',
+    'text-[13px] font-semibold text-bosque no-underline hover:border-hoja',
+    className,
+  ]}
+>
+  <Languages aria-hidden="true" size={16} />
+  <span>{target.toUpperCase()}</span><span class="sr-only"> – {languages[target]}</span>
+</a>
