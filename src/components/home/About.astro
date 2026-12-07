@@ -1,13 +1,14 @@
 ---
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
+import Logo from '../ui/Logo.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 import { getTranslations, type Lang } from '../../i18n/utils';
 import { sections } from '../../data/site';
 
 /**
  * "Sobre mí". Sin `photo` muestra un monograma; cuando haya foto, pasarla como
- * `photo={import('../../assets/oscar.jpg')}` (ImageMetadata) y se optimiza sola.
+ * `photo` (ImageMetadata); la Home le pasa src/assets/about/oscar.jpg y se optimiza sola.
  */
 type Props = { lang?: Lang; photo?: ImageMetadata };
 
@@ -18,19 +19,34 @@ const t = getTranslations(lang);
 <section id={sections.about} aria-labelledby="about-title" class="px-5 py-12 md:px-6 md:py-24">
   <div class="mx-auto flex max-w-[1200px] flex-wrap items-center gap-12">
     <div class="flex min-w-0 flex-[1_1_280px] justify-center" data-reveal>
-      <div
-        class="relative flex size-[200px] items-center justify-center overflow-hidden rounded-full border-[6px] border-white bg-[radial-gradient(circle_at_35%_30%,#FFFFFF_0%,#DDF3FB_40%,#BFE9C6_100%)] shadow-[0_16px_48px_rgb(20_67_47/.15)] md:size-[260px]"
-        data-photo
-      >
-        {
-          photo ? (
-            <Image src={photo} alt={t.about.photoAlt} widths={[260, 520]} sizes="260px" class="size-full object-cover" />
-          ) : (
-            <span aria-hidden="true" class="font-display text-6xl font-extrabold text-bosque/70 md:text-7xl">
-              OR
-            </span>
-          )
-        }
+      <div class="relative">
+        <div
+          class="relative flex size-[200px] items-center justify-center overflow-hidden rounded-full border-[6px] border-white bg-[radial-gradient(circle_at_35%_30%,#FFFFFF_0%,#DDF3FB_40%,#BFE9C6_100%)] shadow-[0_16px_48px_rgb(20_67_47/.15)] md:size-[260px]"
+          data-photo
+        >
+          {
+            photo ? (
+              <Image
+                src={photo}
+                alt={t.about.photoAlt}
+                widths={[200, 260, 400]}
+                sizes="(min-width: 768px) 260px, 200px"
+                class="size-full object-cover"
+              />
+            ) : (
+              <span aria-hidden="true" class="font-display text-6xl font-extrabold text-bosque/70 md:text-7xl">
+                OR
+              </span>
+            )
+          }
+        </div>
+        <!-- Logo de oscaralfrm como insignia sobre el borde de la foto (decorativo: el nombre ya está en la página). -->
+        <span
+          class="absolute bottom-1 right-1 flex size-14 items-center justify-center rounded-full border-4 border-white bg-white shadow-[0_8px_24px_rgb(20_67_47/.18)] md:bottom-3 md:right-3 md:size-16"
+          data-about-logo
+        >
+          <Logo size={44} class="size-9 md:size-11" />
+        </span>
       </div>
     </div>
 

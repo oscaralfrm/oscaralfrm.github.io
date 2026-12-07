@@ -13,7 +13,7 @@ export const site = {
     es: '/cv/Oscar-Romero-CV-ES.pdf',
     en: '/cv/Oscar-Romero-Resume-EN.pdf',
   } satisfies Record<Lang, string>,
-  stack: ['Python', 'pandas', 'scikit-learn', 'SQL', 'React', 'TypeScript'],
+  stack: ['Python', 'pandas', 'scikit-learn', 'SQL', 'Power BI', 'Tableau'],
 } as const;
 
 /** Anclas de las secciones de la Home, en orden. Iguales en ambos idiomas. */

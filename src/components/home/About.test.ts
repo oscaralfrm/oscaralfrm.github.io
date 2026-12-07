@@ -34,8 +34,22 @@ describe('<About />', () => {
     expect([...list.querySelectorAll('li')].map((li) => li.textContent)).toEqual([
       'Data & Analytics',
       'Machine Learning',
-      'Decisión multicriterio',
     ]);
+  });
+
+  it('no menciona decisión multicriterio', async () => {
+    for (const lang of ['es', 'en']) {
+      const { root } = await render({ lang });
+      expect(root.querySelector('section')!.textContent).not.toMatch(/multicriterio|multi-criteria/i);
+    }
+  });
+
+  it('lleva el logo de oscaralfrm como insignia decorativa junto a la foto', async () => {
+    for (const props of [{}, { photo }]) {
+      const { root } = await render(props);
+      const logo = root.querySelector('[data-about-logo] img[data-logo]')!;
+      expect(logo).toHaveAttribute('alt', '');
+    }
   });
 
   it('sin foto muestra un monograma decorativo', async () => {

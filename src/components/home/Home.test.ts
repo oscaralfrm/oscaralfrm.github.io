@@ -10,6 +10,13 @@ describe('<Home />', () => {
     expect(ids).toEqual(['inicio', 'proyectos', 'marco', 'sobre-mi', 'contacto']);
   });
 
+  it('en "Sobre mí" muestra la foto de Oscar (no el monograma)', async () => {
+    const { root } = await renderAstro(Home, { props: { lang: 'es', projects: threeCards() } });
+    const img = root.querySelector('#sobre-mi [data-photo] img')!;
+    expect(img).toHaveAttribute('alt', 'Oscar Romero');
+    expect(img.getAttribute('src')).toMatch(/oscar/);
+  });
+
   it('pasa los proyectos a la grilla', async () => {
     const { root } = await renderAstro(Home, { props: { lang: 'es', projects: threeCards() } });
     expect(root.querySelectorAll('#projects-grid > li')).toHaveLength(3);

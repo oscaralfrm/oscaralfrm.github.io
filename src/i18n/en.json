@@ -99,12 +99,11 @@
   "about": {
     "eyebrow": "03 · About me",
     "title": "Data, with a purpose",
-    "body": "I am an Information Systems Engineer, graduated from UTN Facultad Regional Córdoba. I focus on data analysis, machine learning and multi-criteria decision methods. I am drawn to projects where data helps organizations and people make better decisions.",
+    "body": "I am an Information Systems Engineer, graduated from UTN Facultad Regional Córdoba. I focus on data analysis and machine learning. I am drawn to projects where data helps organizations and people make better decisions.",
     "focusLabel": "Areas of interest",
     "focus": [
       "Data & Analytics",
-      "Machine Learning",
-      "Multi-criteria decisions"
+      "Machine Learning"
     ],
     "photoAlt": "Portrait of Oscar Romero"
   },
