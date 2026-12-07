@@ -7,6 +7,8 @@ import { getViteConfig } from 'astro/config';
 export default getViteConfig({
   test: {
     include: ['src/**/*.test.{ts,tsx}', 'tests/**/*.test.{ts,tsx}'],
+    // tests/dist revisa el sitio ya construido: corre aparte con `npm run test:dist`, después del build.
+    exclude: ['tests/dist/**', '**/node_modules/**'],
     setupFiles: ['./tests/setup.ts'],
     environment: 'node',
     // El primer render de cada archivo levanta el Container API de Astro: con muchos archivos en paralelo tarda más de 5s.
