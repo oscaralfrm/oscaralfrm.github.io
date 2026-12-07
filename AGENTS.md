@@ -39,4 +39,7 @@ Cada componente, layout, página o utilidad lleva su test. Sin test no se mergea
 - Un MDX por idioma, con el mismo slug: `src/content/projects/es/<slug>.mdx` y `src/content/projects/en/<slug>.mdx`.
 - El esquema está en `src/content/schema.ts`. `area` y `status` son claves neutras (`ml`, `in-progress`) y sus etiquetas salen del i18n.
 - El cuerpo sigue el marco de trabajo: `## 1. …` a `## 5. …`. Las notas van con `<Callout>`; si está en curso, `<Callout tone="progress">`.
+- Gráficos: `<BarChart>` y `<DotPlot>` (de `src/components/charts`) se importan en el propio MDX, siempre con `client:visible`. Sus datos viven en `src/data/charts/<slug>.ts`, copiados de las salidas del notebook y con su test de consistencia. Cada gráfico lleva título con la conclusión, resumen, fuente y tabla de datos.
+- Colores de gráficos: `chartSeries` y `chartInk` en `tokens.ts`. Una paleta nueva se valida antes con el script del skill dataviz.
+- Proyecto en equipo: `teamSize` en el frontmatter, y se aclara en el texto que el trabajo fue grupal.
 - No se inventan métricas: cada número tiene que venir del CV, del notebook o de la fuente del dataset.
