@@ -49,13 +49,23 @@ describe('contenido de proyectos', () => {
 
     it('solo usa componentes MDX disponibles en la página', () => {
       const used = new Set([...body.matchAll(/<([A-Z]\w*)/g)].map((m) => m[1]));
-      expect([...used].filter((c) => !['Callout'].includes(c))).toEqual([]);
+      expect([...used].filter((c) => !['Callout', 'BarChart', 'DotPlot'].includes(c))).toEqual([]);
+    });
+
+    it('los gráficos importan de src/components/charts y sus datos de src/data/charts', () => {
+      const imports = [...body.matchAll(/^import .+ from ['"](.+)['"];?$/gm)].map((m) => m[1]);
+      imports.forEach((path) => expect(path).toMatch(/^\.\.\/\.\.\/\.\.\/(components\/charts|data\/charts)\//));
+    });
+
+    it('cada gráfico es una isla que se hidrata al hacerse visible', () => {
+      const charts = [...body.matchAll(/<(BarChart|DotPlot)\b[^>]*/g)].map((m) => m[0]);
+      charts.forEach((tag) => expect(tag).toContain('client:visible'));
     });
   });
 
   it.each(files.es)('%s: los campos que no se traducen coinciden entre idiomas', (file) => {
-    const pick = ({ area, status, cover, order, year, stack, repo, notebook, demo }: Record<string, unknown>) => ({
-      area, status, cover, order, year, stack, repo, notebook, demo,
+    const pick = ({ area, status, cover, order, year, stack, repo, notebook, demo, teamSize }: Record<string, unknown>) => ({
+      area, status, cover, order, year, stack, repo, notebook, demo, teamSize,
     });
     expect(pick(read('en', file).frontmatter)).toEqual(pick(read('es', file).frontmatter));
   });

@@ -1,0 +1,21 @@
+import { describe, expect, it } from 'vitest';
+import { makeFormatter } from './format';
+
+// Intl puede usar espacios especiales (U+00A0 / U+202F) antes del "%": se normalizan para comparar.
+// y según la versión de ICU, es-AR pone o no un espacio antes del '%'.
+const norm = (s: string) => s.replace(/[  ]/g, ' ').replace(/(\d)%/g, '$1 %');
+
+describe('makeFormatter', () => {
+  it('porcentajes con 1 decimal, coma en español', () => {
+    expect(norm(makeFormatter('percent', 'es')(0.6792))).toBe('67,9 %');
+  });
+
+  it('porcentajes con 1 decimal, punto en inglés', () => {
+    expect(makeFormatter('percent', 'en')(0.6792)).toBe('67.9%');
+  });
+
+  it('decimales con 3 cifras', () => {
+    expect(makeFormatter('decimal', 'es')(0.939)).toBe('0,939');
+    expect(makeFormatter('decimal', 'en')(0.92)).toBe('0.920');
+  });
+});

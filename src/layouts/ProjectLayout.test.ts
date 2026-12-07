@@ -47,6 +47,17 @@ describe('<ProjectLayout />', () => {
     expect([...header.querySelectorAll('dd .font-mono')].map((c) => c.textContent?.trim())).toEqual(['pandas', 'SQL', 'Plotly']);
   });
 
+  it('un proyecto individual no muestra equipo', async () => {
+    const { document } = await render();
+    expect(document.querySelector('[data-team]')).toBeNull();
+  });
+
+  it('un proyecto en equipo muestra cuántas personas lo hicieron', async () => {
+    const { document, html } = await render({ teamSize: 8 });
+    expect(document.querySelector('[data-team]')).toHaveTextContent(/Equipo\s*8 personas/);
+    expect(await axeViolations(html)).toEqual([]);
+  });
+
   it('sin enlaces no renderiza la lista de enlaces', async () => {
     const { document } = await render();
     expect(document.querySelector('ul[aria-label="Enlaces del proyecto"]')).toBeNull();

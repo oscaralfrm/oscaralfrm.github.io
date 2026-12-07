@@ -58,6 +58,14 @@ const links = [
             <dt class="font-mono text-xs font-semibold uppercase tracking-[.06em] text-musgo">{t.projects.year}</dt>
             <dd class="m-0 font-semibold text-bosque">{project.year}</dd>
           </div>
+          {
+            project.teamSize && (
+              <div class="flex items-center gap-2" data-team>
+                <dt class="font-mono text-xs font-semibold uppercase tracking-[.06em] text-musgo">{t.projects.team}</dt>
+                <dd class="m-0 font-semibold text-bosque">{t.projects.teamSize.replace('{n}', String(project.teamSize))}</dd>
+              </div>
+            )
+          }
           <div class="flex flex-wrap items-center gap-2">
             <dt class="font-mono text-xs font-semibold uppercase tracking-[.06em] text-musgo">{t.projects.stack}</dt>
             {project.stack.map((tech) => <dd class="m-0"><Chip>{tech}</Chip></dd>)}

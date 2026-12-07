@@ -65,7 +65,9 @@
     "question": "La pregunta",
     "stack": "Stack",
     "links": "Enlaces del proyecto",
-    "year": "Año"
+    "year": "Año",
+    "team": "Equipo",
+    "teamSize": "{n} personas"
   },
   "framework": {
     "eyebrow": "02 · Marco de trabajo",

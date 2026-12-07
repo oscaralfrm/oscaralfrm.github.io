@@ -65,7 +65,9 @@
     "question": "The question",
     "stack": "Tech stack",
     "links": "Project links",
-    "year": "Year"
+    "year": "Year",
+    "team": "Team",
+    "teamSize": "{n} people"
   },
   "framework": {
     "eyebrow": "02 · How I work",

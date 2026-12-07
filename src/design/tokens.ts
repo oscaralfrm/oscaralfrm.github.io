@@ -22,8 +22,16 @@ export const colors = {
 
 export type ColorToken = keyof typeof colors;
 
-/** Paleta categórica para gráficos (§7.2 del plan). */
-export const chartPalette = ['#3FA34D', '#2EC4B6', '#1D6FA0', '#A8E063', '#FFD866', '#14432F'] as const;
+/**
+ * Series de gráficos, en orden fijo. Validadas con el script de la skill dataviz contra el fondo de vidrio
+ * (#F8FBF7): banda de luminosidad, croma, separación CVD (ΔE 18 deutan) y contraste ≥ 3:1.
+ * La paleta del plan (§7.2) arrancaba con hoja + aqua: falla el piso de visión normal (ΔE 14,4)
+ * y aqua no llega a 3:1 sobre fondo claro. Tritan ΔE 4,2 → siempre con codificación secundaria (forma + leyenda).
+ */
+export const chartSeries = ['#2F8A3D', '#1D6FA0'] as const;
+
+/** Tinta y grilla de los gráficos: texto en tokens de texto, nunca en el color de la serie. */
+export const chartInk = { text: '#35554A', axis: '#4E6B60', grid: '#E4EFE5', baseline: '#9DBFA8', ring: '#FFFFFF' } as const;
 
 /** Fondos claros sobre los que se apoya texto. */
 export const surfaces = {

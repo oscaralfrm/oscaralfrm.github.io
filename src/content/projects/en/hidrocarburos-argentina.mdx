@@ -1,38 +1,84 @@
 ---
 title: "Oil and gas in Argentina"
-question: "Can we anticipate a well's production profile from public data?"
-summary: "Machine learning models of oil, gas and water production per well, built on official data from Argentina's Secretariat of Energy."
+question: "Which geographic, resource-type, operational and historical patterns are associated with the performance of oil and gas wells?"
+summary: "An audit of Argentina's open per-well production data, production profiles found with K-Means, and a Random Forest that predicts each well's profile."
 area: "ml"
 domain: "Energy"
 status: "academic"
-stack: ["Python", "pandas", "scikit-learn"]
+stack: ["Python", "pandas", "scikit-learn", "imbalanced-learn", "GeoPandas", "Matplotlib"]
+repo: "https://github.com/oscaralfrm/argentina-gas-y-petroleo-ml"
+notebook: "https://www.kaggle.com/code/oscaralfrm/proyecto-cdd-g6-argentina-gas-y-petroleo"
 cover: "line"
 order: 2
+teamSize: 8
 year: 2026
 ---
 
+import BarChart from '../../../components/charts/BarChart';
+import DotPlot from '../../../components/charts/DotPlot';
+import { profilesChart, techniquesChart, source } from '../../../data/charts/hidrocarburos';
+
 ## 1. Question
 
-Knowing in advance how a well will behave helps with planning: whether it will mostly produce oil, gas or water, and how intensely. The question is whether that can be anticipated using public data alone.
+Which patterns (geographic, resource type, operational and historical) are associated with the performance of oil and gas wells in Argentina? If those patterns exist, a well's production profile can be anticipated from public data.
+
+<Callout title="Team project">
+This was the final project for the Data Science course at UTN Facultad Regional Córdoba (class 5K1, 2026). The 8 members of Group 6 built it together.
+</Callout>
 
 ## 2. Data
 
-Official per-well production data from **Argentina's Secretariat of Energy**: **80,730 records** and **38 features**, covering each well's oil, gas and water output.
+We used the open **oil and gas production per well (Chapter IV)** dataset published by Argentina's Secretariat of Energy. Each record is one well in one month, from January to July 2026. August was left out because it was incomplete.
 
-## 3. Exploration: building the target
+- Raw dataset: **619,576 records × 38 columns**.
+- Active dataset after cleaning: **167,086 records** (−72.9%).
+- Modeling universe: **128,785 records**. February to May (86,618) were used for training, and June and July (42,167) for testing.
 
-The data has no "well type" label, so I built one. I grouped the wells with **unsupervised clustering** based on their production profile, and each group became a class to predict.
+Cleaning kept only records with physical activity, meaning some oil, gas or water production. We also fixed text-encoding problems and dropped the `observaciones` column, which was 94.63% null.
+
+## 3. Exploration
+
+We didn't delete the outliers; we measured how much they contributed. In Neuquén, **14.69% of the records account for 79.52% of oil production**.
+
+The data has no "well type" label, so we built one. We used **K-Means** to group records by daily oil rate, daily gas rate and *water cut*, and chose **k = 4** with the Calinski-Harabasz and silhouette scores. Each group became a production profile to predict.
+
+<BarChart
+  client:visible
+  lang="en"
+  title="Two out of three records are mature conventional wells"
+  summary="Share of each production profile (K-Means, k = 4) in the modeling universe of 128,785 well-month records."
+  data={profilesChart('en')}
+  format="percent"
+  labels={{ category: 'Profile', value: 'Records', tableToggle: 'Show the data as a table' }}
+  source={{ label: 'Project notebook, section 9.2', href: source.notebook }}
+/>
+
+Profile C1 (high GOR, mostly gas) is the smallest, with under 7% of the records. That makes it the hard class for the model.
 
 ## 4. Modeling
 
-A classification model learns to assign each well to its group. It reached a **macro F1 score of 0.939**. I use macro F1 because it weighs every class equally, even when some groups have far fewer wells than others.
+A **Random Forest** predicts each well's profile from geological and operational variables plus the previous month's values (*lags*). We compared four ways to handle class imbalance. No balancing gave the best overall result: a **macro F1 of 0.939** and an accuracy of 0.958. Macro F1 weighs every class equally, so a small profile like C1 counts as much as C2.
 
-To measure how much the model depends on a well's history, I also evaluated it in a **"Cold Start"** scenario with no lag features. That is the situation of a new well, which has no history yet.
+<DotPlot
+  client:visible
+  lang="en"
+  title="Balancing improves C1, but lowers macro F1"
+  summary="Macro F1 and recall of the minority class C1 over the test period (June and July), by balancing technique."
+  {...techniquesChart('en')}
+  domain={[0.88, 0.98]}
+  format="decimal"
+  labels={{ category: 'Technique', tableToggle: 'Show the data as a table' }}
+  source={{ label: 'Project notebook, section 12.3', href: source.notebook }}
+/>
+
+We then retrained without the lags (**Cold Start**) to see how the model does on a new well that has no history yet. Performance drops clearly. Much of the high F1 came from the well's *production inertia*, that is, how it produced the month before.
 
 ## 5. Communication
 
-<Callout title="Limitations">
-The target comes from clustering: the model learns to reproduce those groups, not a classification defined by industry specialists. The groups are useful to describe production profiles, but they should be validated with domain knowledge before they drive decisions.
-</Callout>
+- **Wells with history:** use the model with lags and no balancing.
+- **New wells:** accept lower performance and consider class weights.
+- **Star Wells:** the high-output segment (over 213.03 m³/month, with more than 15 days of effective production in the month) has 19,281 records. That is about 12% of the active dataset, yet it accounts for **over 75% of oil production**. Within this segment, the correlation between depth and production rises from 0.23 to **0.41**. That is an association, not a causal link.
 
-The project is published on Kaggle and GitHub.
+<Callout title="Limitations">
+The profiles come from clustering, so the model learns to reproduce those groups, not a classification defined by industry experts. The Star Wells analysis used a selected segment, so it doesn't generalize to marginal or new wells. And predicting a production profile isn't the same as predicting profitability or whether a drilling project will succeed.
+</Callout>

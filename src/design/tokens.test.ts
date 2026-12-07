@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { badgeTones, colors, contrastRatio, luminance, surfaces } from './tokens';
+import { badgeTones, chartInk, chartSeries, colors, contrastRatio, luminance, surfaces } from './tokens';
 
 const AA_TEXT = 4.5;
 const AA_LARGE = 3;
@@ -60,4 +60,15 @@ describe('global.css está sincronizado con tokens.ts', () => {
       expect(match?.[1]?.toUpperCase()).toBe(hex.toUpperCase());
     });
   }
+});
+
+describe('colores de gráficos', () => {
+  it('cada serie se distingue del fondo claro (≥ 3:1, marcas no textuales)', () => {
+    for (const c of chartSeries) expect(contrastRatio(c, surfaces.blanco)).toBeGreaterThanOrEqual(3);
+  });
+
+  it('la tinta de texto de los gráficos cumple AA', () => {
+    expect(contrastRatio(chartInk.text, surfaces.blanco)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(chartInk.axis, surfaces.blanco)).toBeGreaterThanOrEqual(4.5);
+  });
 });

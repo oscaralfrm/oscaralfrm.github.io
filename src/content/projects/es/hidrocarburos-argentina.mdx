@@ -1,38 +1,84 @@
 ---
 title: "Petróleo y gas en Argentina"
-question: "¿Se puede anticipar el perfil productivo de un pozo a partir de datos públicos?"
-summary: "Modelado de la producción de petróleo, gas y agua por pozo con datos oficiales de la Secretaría de Energía, con Machine Learning."
+question: "¿Qué patrones geográficos, del tipo de recurso, operativos e históricos se asocian con el rendimiento de los pozos de petróleo y gas?"
+summary: "Auditoría de los datos abiertos de producción por pozo, perfiles productivos con K-Means y un Random Forest que predice el perfil de cada pozo."
 area: "ml"
 domain: "Energía"
 status: "academic"
-stack: ["Python", "pandas", "scikit-learn"]
+stack: ["Python", "pandas", "scikit-learn", "imbalanced-learn", "GeoPandas", "Matplotlib"]
+repo: "https://github.com/oscaralfrm/argentina-gas-y-petroleo-ml"
+notebook: "https://www.kaggle.com/code/oscaralfrm/proyecto-cdd-g6-argentina-gas-y-petroleo"
 cover: "line"
 order: 2
+teamSize: 8
 year: 2026
 ---
 
+import BarChart from '../../../components/charts/BarChart';
+import DotPlot from '../../../components/charts/DotPlot';
+import { profilesChart, techniquesChart, source } from '../../../data/charts/hidrocarburos';
+
 ## 1. Pregunta
 
-Saber de antemano cómo se va a comportar un pozo ayuda a planificar: si va a producir sobre todo petróleo, gas o agua, y con qué intensidad. La pregunta es si esa información se puede anticipar solo con datos públicos.
+¿Qué patrones (geográficos, del tipo de recurso, operativos e históricos) se asocian con el rendimiento de los pozos de petróleo y gas en Argentina? Si esos patrones existen, el perfil productivo de un pozo se puede anticipar con datos públicos.
+
+<Callout title="Trabajo en equipo">
+Es el trabajo final de Ciencia de Datos de la UTN Facultad Regional Córdoba (curso 5K1, 2026). Lo hicimos entre las 8 personas del Grupo 6.
+</Callout>
 
 ## 2. Datos
 
-Datos oficiales de producción por pozo de la **Secretaría de Energía de la Nación**: **80.730 registros** y **38 variables**, con la producción de petróleo, gas y agua de cada pozo.
+Usamos los datos abiertos de **producción de petróleo y gas por pozo (Capítulo IV)** que publica la Secretaría de Energía. Cada registro corresponde a un pozo en un mes, de enero a julio de 2026. Agosto quedó afuera porque estaba incompleto.
 
-## 3. Exploración: construir la variable objetivo
+- Dataset crudo: **619.576 registros × 38 columnas**.
+- Dataset activo, después de la limpieza: **167.086 registros** (−72,9 %).
+- Universo de estudio del modelo: **128.785 registros**. Los meses de febrero a mayo (86.618) se usaron para entrenar y los de junio y julio (42.167) para evaluar.
 
-Los datos no traen una etiqueta de "tipo de pozo", así que la construí. Agrupé los pozos con **clustering no supervisado** según su perfil de producción, y cada grupo pasó a ser una clase a predecir.
+La limpieza dejó solo los registros con actividad física, es decir, con producción de petróleo, gas o agua. También corregimos problemas de codificación de texto y descartamos la columna `observaciones`, que tenía un 94,63 % de nulos.
+
+## 3. Exploración
+
+Los valores extremos no se eliminaron: medimos cuánto aportaban. En Neuquén, **el 14,69 % de los registros concentra el 79,52 % de la producción de petróleo**.
+
+Los datos no traen una etiqueta de "tipo de pozo", así que la construimos. Con **K-Means** agrupamos los registros según el caudal diario de petróleo, el caudal diario de gas y el *water cut*. Elegimos **k = 4** con los índices de Calinski-Harabasz y silueta. Cada grupo pasó a ser un perfil productivo a predecir.
+
+<BarChart
+  client:visible
+  lang="es"
+  title="Dos de cada tres registros son pozos convencionales maduros"
+  summary="Peso de cada perfil productivo (K-Means, k = 4) en el universo de estudio de 128.785 registros pozo-mes."
+  data={profilesChart('es')}
+  format="percent"
+  labels={{ category: 'Perfil', value: 'Registros', tableToggle: 'Ver los datos en una tabla' }}
+  source={{ label: 'Notebook del proyecto, sección 9.2', href: source.notebook }}
+/>
+
+El perfil C1 (alto GOR, donde predomina el gas) es el más chico, con menos del 7 % de los registros. Eso lo vuelve la clase difícil del modelo.
 
 ## 4. Modelado
 
-Un modelo de clasificación aprende a asignar cada pozo a su grupo. Alcanzó un **F1 macro de 0,939**. Uso el F1 macro porque pesa igual a todas las clases, aunque algunos grupos tengan muchos menos pozos que otros.
+Un **Random Forest** predice el perfil de cada pozo a partir de variables geológicas y operativas y de los valores del mes anterior (*rezagos*). Comparamos cuatro formas de tratar el desbalance de clases. Sin balanceo se obtuvo el mejor resultado global: **F1 macro de 0,939** y *accuracy* de 0,958. El F1 macro pesa igual a todas las clases, así que un perfil chico como C1 cuenta lo mismo que C2.
 
-Para medir cuánto depende el modelo del historial del pozo, lo evalué también en un escenario **"Cold Start"**, sin variables de rezago (*lags*). Es la situación de un pozo nuevo, del que todavía no hay historia.
+<DotPlot
+  client:visible
+  lang="es"
+  title="Balancear las clases mejora C1, pero baja el F1 macro"
+  summary="F1 macro y recall de la clase minoritaria C1 en el período de prueba (junio y julio), según la técnica de balanceo."
+  {...techniquesChart('es')}
+  domain={[0.88, 0.98]}
+  format="decimal"
+  labels={{ category: 'Técnica', tableToggle: 'Ver los datos en una tabla' }}
+  source={{ label: 'Notebook del proyecto, sección 12.3', href: source.notebook }}
+/>
+
+Después repetimos el entrenamiento sin los rezagos (**Cold Start**), para ver qué pasa con un pozo nuevo, del que todavía no hay historia. El rendimiento baja de forma clara. El F1 alto dependía en buena medida de la *inercia productiva* del pozo, es decir, de cómo había producido el mes anterior.
 
 ## 5. Comunicación
 
-<Callout title="Limitaciones">
-La clase objetivo surge del clustering: el modelo aprende a reproducir esos grupos, no una clasificación definida por especialistas del sector. Los grupos sirven para describir perfiles de producción, pero conviene validarlos con conocimiento del dominio antes de usarlos para decidir.
-</Callout>
+- **Pozos con historial:** conviene el modelo sin balanceo y con rezagos.
+- **Pozos nuevos:** hay que aceptar un desempeño menor y evaluar el ajuste de pesos.
+- **Pozos Estrella:** el segmento de alta producción (más de 213,03 m³/mes, con más de 15 días de producción efectiva en el mes) son 19.281 registros, alrededor del 12 % del dataset activo, y concentran **más del 75 % de la producción de petróleo**. Dentro de ese segmento, la correlación entre profundidad y producción sube de 0,23 a **0,41**. Es una asociación, no una relación causal.
 
-El proyecto está publicado en Kaggle y en GitHub.
+<Callout title="Limitaciones">
+Los perfiles salen del clustering: el modelo aprende a reproducir esos grupos, no una clasificación definida por especialistas del sector. El análisis de Pozos Estrella se hizo sobre un segmento seleccionado, así que no se puede generalizar a pozos marginales ni nuevos. Además, predecir un perfil productivo no equivale a predecir la rentabilidad ni el éxito de una perforación.
+</Callout>

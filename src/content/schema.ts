@@ -31,6 +31,8 @@ export const projectSchema = z.object({
   cover: z.enum(covers).default('bars'),
   featured: z.boolean().default(false),
   order: z.number().int().default(99),
+  /** Personas que hicieron el proyecto, si fue en equipo (se omite en proyectos individuales). */
+  teamSize: z.number().int().min(2).optional(),
   /** Año del proyecto (se muestra solo el año). */
   year: z.number().int().min(2000).max(2100),
 });
