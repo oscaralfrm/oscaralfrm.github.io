@@ -30,13 +30,13 @@ Cada componente, layout, página o utilidad lleva su test. Sin test no se mergea
 - Páginas: los tests van en `tests/pages/` y nunca en `src/pages/`, porque Astro convierte en ruta todo lo que está en `src/pages`.
 - Todo test de componente termina con `expect(await axeViolations(html)).toEqual([])`.
 - Colores nuevos: van en `src/design/tokens.ts` y en `@theme` de `global.css`. `tokens.test.ts` verifica que estén sincronizados y que cumplan contraste AA.
-- Datos de prueba compartidos: . Las páginas que leen la colección se testean mockeando  (ver ).
--  corre sobre el build (): enlaces internos, anclas, H1 y versión en el otro idioma de cada página.
-- Antes de hacer push:  (astro check, tests, build y test:dist).
+- Datos de prueba compartidos: `tests/fixtures/`. Las páginas que leen la colección se testean mockeando `astro:content` (ver `tests/pages/index.test.ts`).
+- `tests/dist/` corre sobre el build (`npm run test:dist`): enlaces internos, anclas, H1 y versión en el otro idioma de cada página.
+- Antes de hacer push: `npm run verify` (astro check, tests, build y test:dist).
 
 ## Proyectos (contenido)
 
-- Un MDX por idioma, con el mismo slug:  y .
-- El esquema está en .  y  son claves neutras (, ) y sus etiquetas salen del i18n.
-- El cuerpo sigue el marco de trabajo:  a . Las notas van con ; si está en curso, .
+- Un MDX por idioma, con el mismo slug: `src/content/projects/es/<slug>.mdx` y `src/content/projects/en/<slug>.mdx`.
+- El esquema está en `src/content/schema.ts`. `area` y `status` son claves neutras (`ml`, `in-progress`) y sus etiquetas salen del i18n.
+- El cuerpo sigue el marco de trabajo: `## 1. …` a `## 5. …`. Las notas van con `<Callout>`; si está en curso, `<Callout tone="progress">`.
 - No se inventan métricas: cada número tiene que venir del CV, del notebook o de la fuente del dataset.
