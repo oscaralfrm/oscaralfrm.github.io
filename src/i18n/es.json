@@ -72,27 +72,31 @@
   "framework": {
     "eyebrow": "02 · Marco de trabajo",
     "title": "Cada etapa tiene un porqué",
-    "description": "El mismo proceso en todos los proyectos, para que cualquiera pueda seguir el razonamiento de punta a punta.",
+    "description": "Todos los proyectos siguen las 6 fases del análisis de datos de Google, para que cualquiera pueda seguir el razonamiento de punta a punta.",
     "steps": [
       {
-        "title": "Pregunta",
-        "text": "Qué decisión mejora si la respondemos, y para quién."
+        "title": "Preguntar",
+        "text": "Qué problema resolvemos, qué decisión mejora y para quién."
       },
       {
-        "title": "Datos",
-        "text": "Origen, calidad y limpieza, documentados."
+        "title": "Preparar",
+        "text": "De dónde salen los datos y si son confiables."
       },
       {
-        "title": "Exploración",
-        "text": "Patrones, hipótesis y lo que los datos no dicen."
+        "title": "Procesar",
+        "text": "Limpieza y transformación, documentadas paso a paso."
       },
       {
-        "title": "Modelado",
-        "text": "Modelos justificados y evaluados contra una línea base."
+        "title": "Analizar",
+        "text": "Patrones, hipótesis y modelos evaluados contra una línea base."
       },
       {
-        "title": "Comunicación",
-        "text": "Hallazgos claros, visuales y accionables."
+        "title": "Compartir",
+        "text": "Hallazgos claros y visuales para quien decide."
+      },
+      {
+        "title": "Actuar",
+        "text": "Recomendaciones concretas y próximos pasos."
       }
     ]
   },

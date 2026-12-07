@@ -17,23 +17,26 @@ import BarChart from '../../../components/charts/BarChart';
 import DotPlot from '../../../components/charts/DotPlot';
 import { profilesChart, techniquesChart, source } from '../../../data/charts/hidrocarburos';
 
-## 1. Pregunta
+## 1. Preguntar
 
 ¿Qué patrones (geográficos, del tipo de recurso, operativos e históricos) se asocian con el rendimiento de los pozos de petróleo y gas en Argentina? Si esos patrones existen, el perfil productivo de un pozo se puede anticipar con datos públicos.
 
-## 2. Datos
+## 2. Preparar
 
 Usamos los datos abiertos de **producción de petróleo y gas por pozo (Capítulo IV)** que publica la Secretaría de Energía. Cada registro corresponde a un pozo en un mes, de enero a julio de 2026. Agosto quedó afuera porque estaba incompleto.
 
-- Dataset crudo: **619.576 registros × 38 columnas**.
-- Dataset activo, después de la limpieza: **167.086 registros** (−72,9 %).
-- Universo de estudio del modelo: **128.785 registros**. Los meses de febrero a mayo (86.618) se usaron para entrenar y los de junio y julio (42.167) para evaluar.
+El dataset crudo tiene **619.576 registros × 38 columnas**.
+
+## 3. Procesar
 
 La limpieza dejó solo los registros con actividad física, es decir, con producción de petróleo, gas o agua. También corregimos problemas de codificación de texto y descartamos la columna `observaciones`, que tenía un 94,63 % de nulos.
 
-## 3. Exploración
+- Dataset activo, después de la limpieza: **167.086 registros** (−72,9 %).
+- Universo de estudio del modelo: **128.785 registros**. Los meses de febrero a mayo (86.618) se usaron para entrenar y los de junio y julio (42.167) para evaluar.
 
 Los valores extremos no se eliminaron: medimos cuánto aportaban. En Neuquén, **el 14,69 % de los registros concentra el 79,52 % de la producción de petróleo**.
+
+## 4. Analizar
 
 Los datos no traen una etiqueta de "tipo de pozo", así que la construimos. Con **K-Means** agrupamos los registros según el caudal diario de petróleo, el caudal diario de gas y el *water cut*. Elegimos **k = 4** con los índices de Calinski-Harabasz y silueta. Cada grupo pasó a ser un perfil productivo a predecir.
 
@@ -49,8 +52,6 @@ Los datos no traen una etiqueta de "tipo de pozo", así que la construimos. Con 
 />
 
 El perfil C1 (alto GOR, donde predomina el gas) es el más chico, con menos del 7 % de los registros. Eso lo vuelve la clase difícil del modelo.
-
-## 4. Modelado
 
 Un **Random Forest** predice el perfil de cada pozo a partir de variables geológicas y operativas y de los valores del mes anterior (*rezagos*). Comparamos cuatro formas de tratar el desbalance de clases. Sin balanceo se obtuvo el mejor resultado global: **F1 macro de 0,939** y *accuracy* de 0,958. El F1 macro pesa igual a todas las clases, así que un perfil chico como C1 cuenta lo mismo que C2.
 
@@ -68,11 +69,15 @@ Un **Random Forest** predice el perfil de cada pozo a partir de variables geoló
 
 Después repetimos el entrenamiento sin los rezagos (**Cold Start**), para ver qué pasa con un pozo nuevo, del que todavía no hay historia. El rendimiento baja de forma clara. El F1 alto dependía en buena medida de la *inercia productiva* del pozo, es decir, de cómo había producido el mes anterior.
 
-## 5. Comunicación
+## 5. Compartir
+
+- **El perfil de un pozo se puede anticipar con datos públicos**, siempre que haya historia: el acierto depende en buena medida de cómo produjo el pozo el mes anterior.
+- **Pozos Estrella:** el segmento de alta producción (más de 213,03 m³/mes, con más de 15 días de producción efectiva en el mes) son 19.281 registros, alrededor del 12 % del dataset activo, y concentran **más del 75 % de la producción de petróleo**. Dentro de ese segmento, la correlación entre profundidad y producción sube de 0,23 a **0,41**. Es una asociación, no una relación causal.
+
+## 6. Actuar
 
 - **Pozos con historial:** conviene el modelo sin balanceo y con rezagos.
 - **Pozos nuevos:** hay que aceptar un desempeño menor y evaluar el ajuste de pesos.
-- **Pozos Estrella:** el segmento de alta producción (más de 213,03 m³/mes, con más de 15 días de producción efectiva en el mes) son 19.281 registros, alrededor del 12 % del dataset activo, y concentran **más del 75 % de la producción de petróleo**. Dentro de ese segmento, la correlación entre profundidad y producción sube de 0,23 a **0,41**. Es una asociación, no una relación causal.
 
 <Callout title="Limitaciones">
 Los perfiles salen del clustering: el modelo aprende a reproducir esos grupos, no una clasificación definida por especialistas del sector. El análisis de Pozos Estrella se hizo sobre un segmento seleccionado, así que no se puede generalizar a pozos marginales ni nuevos. Además, predecir un perfil productivo no equivale a predecir la rentabilidad ni el éxito de una perforación.

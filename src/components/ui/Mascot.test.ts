@@ -13,6 +13,13 @@ describe('<Mascot />', () => {
     expect(el.dataset.mascot).toBe('analyst3');
   });
 
+  it('tiene las tres poses: analyst1, analyst2 y analyst3', async () => {
+    for (const pose of ['analyst1', 'analyst2', 'analyst3']) {
+      const { el } = await img({ pose });
+      expect(el.dataset.mascot).toBe(pose);
+    }
+  });
+
   it('sirve WebP optimizado con srcset 0.5x / 1x / 2x', async () => {
     const { el } = await img({ width: 320 });
     const srcset = el.getAttribute('srcset')!;

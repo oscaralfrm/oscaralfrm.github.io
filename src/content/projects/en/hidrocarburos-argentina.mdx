@@ -17,23 +17,26 @@ import BarChart from '../../../components/charts/BarChart';
 import DotPlot from '../../../components/charts/DotPlot';
 import { profilesChart, techniquesChart, source } from '../../../data/charts/hidrocarburos';
 
-## 1. Question
+## 1. Ask
 
 Which patterns (geographic, resource type, operational and historical) are associated with the performance of oil and gas wells in Argentina? If those patterns exist, a well's production profile can be anticipated from public data.
 
-## 2. Data
+## 2. Prepare
 
 We used the open **oil and gas production per well (Chapter IV)** dataset published by Argentina's Secretariat of Energy. Each record is one well in one month, from January to July 2026. August was left out because it was incomplete.
 
-- Raw dataset: **619,576 records × 38 columns**.
-- Active dataset after cleaning: **167,086 records** (−72.9%).
-- Modeling universe: **128,785 records**. February to May (86,618) were used for training, and June and July (42,167) for testing.
+The raw dataset has **619,576 records × 38 columns**.
+
+## 3. Process
 
 Cleaning kept only records with physical activity, meaning some oil, gas or water production. We also fixed text-encoding problems and dropped the `observaciones` column, which was 94.63% null.
 
-## 3. Exploration
+- Active dataset after cleaning: **167,086 records** (−72.9%).
+- Modeling universe: **128,785 records**. February to May (86,618) were used for training, and June and July (42,167) for testing.
 
 We didn't delete the outliers; we measured how much they contributed. In Neuquén, **14.69% of the records account for 79.52% of oil production**.
+
+## 4. Analyze
 
 The data has no "well type" label, so we built one. We used **K-Means** to group records by daily oil rate, daily gas rate and *water cut*, and chose **k = 4** with the Calinski-Harabasz and silhouette scores. Each group became a production profile to predict.
 
@@ -49,8 +52,6 @@ The data has no "well type" label, so we built one. We used **K-Means** to group
 />
 
 Profile C1 (high GOR, mostly gas) is the smallest, with under 7% of the records. That makes it the hard class for the model.
-
-## 4. Modeling
 
 A **Random Forest** predicts each well's profile from geological and operational variables plus the previous month's values (*lags*). We compared four ways to handle class imbalance. No balancing gave the best overall result: a **macro F1 of 0.939** and an accuracy of 0.958. Macro F1 weighs every class equally, so a small profile like C1 counts as much as C2.
 
@@ -68,11 +69,15 @@ A **Random Forest** predicts each well's profile from geological and operational
 
 We then retrained without the lags (**Cold Start**) to see how the model does on a new well that has no history yet. Performance drops clearly. Much of the high F1 came from the well's *production inertia*, that is, how it produced the month before.
 
-## 5. Communication
+## 5. Share
+
+- **A well's profile can be anticipated from public data**, as long as there is history: accuracy depends heavily on how the well produced the month before.
+- **Star Wells:** the high-output segment (over 213.03 m³/month, with more than 15 days of effective production in the month) has 19,281 records. That is about 12% of the active dataset, yet it accounts for **over 75% of oil production**. Within this segment, the correlation between depth and production rises from 0.23 to **0.41**. That is an association, not a causal link.
+
+## 6. Act
 
 - **Wells with history:** use the model with lags and no balancing.
 - **New wells:** accept lower performance and consider class weights.
-- **Star Wells:** the high-output segment (over 213.03 m³/month, with more than 15 days of effective production in the month) has 19,281 records. That is about 12% of the active dataset, yet it accounts for **over 75% of oil production**. Within this segment, the correlation between depth and production rises from 0.23 to **0.41**. That is an association, not a causal link.
 
 <Callout title="Limitations">
 The profiles come from clustering, so the model learns to reproduce those groups, not a classification defined by industry experts. The Star Wells analysis used a selected segment, so it doesn't generalize to marginal or new wells. And predicting a production profile isn't the same as predicting profitability or whether a drilling project will succeed.

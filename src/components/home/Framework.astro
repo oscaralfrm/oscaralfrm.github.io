@@ -26,7 +26,7 @@ const t = getTranslations(lang);
       />
     </div>
     <!-- role="list": Safari quita la semántica de lista cuando hay list-style: none -->
-    <ol role="list" class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4 p-0">
+    <ol role="list" class="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
       {
         t.framework.steps.map((step, i) => (
           <GlassCard as="li" class="flex flex-col gap-2.5 rounded-[20px]! p-[22px]" data-reveal data-reveal-delay={i * 0.06}>

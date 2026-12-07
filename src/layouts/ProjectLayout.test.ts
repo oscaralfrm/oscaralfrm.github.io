@@ -7,7 +7,7 @@ const render = (over = {}, lang: 'es' | 'en' = 'es') =>
   renderAstro(ProjectLayout, {
     props: { project: projectData(over), lang },
     request: new Request(`https://oscaralfrm.github.io${lang === 'en' ? '/en' : ''}/proyectos/olist/`),
-    slots: { default: '<h2>1. Pregunta</h2><p>Contenido del caso.</p>' },
+    slots: { default: '<h2>1. Preguntar</h2><p>Contenido del caso.</p>' },
   });
 
 describe('<ProjectLayout />', () => {
@@ -77,7 +77,24 @@ describe('<ProjectLayout />', () => {
 
   it('el contenido va dentro del contenedor de prosa', async () => {
     const { document } = await render();
-    expect(document.querySelector('.prose-aero h2')).toHaveTextContent('1. Pregunta');
+    expect(document.querySelector('.prose-aero h2')).toHaveTextContent('1. Preguntar');
+  });
+
+  it('analyst1 acompaña la cabecera (solo en pantallas anchas) y es decorativo', async () => {
+    const { document } = await render();
+    const slot = document.querySelector('header [data-case-mascot="header"]')!;
+    expect(slot).toHaveClass('hidden', 'lg:block');
+    const img = slot.querySelector('img[data-mascot="analyst1"]')!;
+    expect(img).toHaveAttribute('alt', '');
+  });
+
+  it('analyst2 va arriba del contenido, antes de "1. Preguntar"', async () => {
+    const { document } = await render();
+    const prose = document.querySelector('.prose-aero')!;
+    const first = prose.firstElementChild!;
+    expect(first).toHaveAttribute('data-case-mascot', 'content');
+    expect(first.querySelector('img[data-mascot="analyst2"]')).toHaveAttribute('alt', '');
+    expect(first.nextElementSibling).toHaveTextContent('1. Preguntar');
   });
 
   it.each(['es', 'en'] as const)('no tiene violaciones de accesibilidad (%s)', async (lang) => {

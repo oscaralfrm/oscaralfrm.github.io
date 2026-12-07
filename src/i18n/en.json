@@ -72,27 +72,31 @@
   "framework": {
     "eyebrow": "02 · How I work",
     "title": "Every step has a reason",
-    "description": "The same process in every project, so anyone can follow the reasoning from start to finish.",
+    "description": "Every project follows Google's 6 phases of data analysis, so anyone can follow the reasoning from start to finish.",
     "steps": [
       {
-        "title": "Question",
-        "text": "Which decision gets better if we answer it, and for whom."
+        "title": "Ask",
+        "text": "Which problem we solve, which decision it improves, and for whom."
       },
       {
-        "title": "Data",
-        "text": "Source, quality and cleaning, all documented."
+        "title": "Prepare",
+        "text": "Where the data comes from and whether it can be trusted."
       },
       {
-        "title": "Exploration",
-        "text": "Patterns, hypotheses and what the data does not say."
+        "title": "Process",
+        "text": "Cleaning and transformation, documented step by step."
       },
       {
-        "title": "Modeling",
-        "text": "Justified models, evaluated against a baseline."
+        "title": "Analyze",
+        "text": "Patterns, hypotheses and models evaluated against a baseline."
       },
       {
-        "title": "Communication",
-        "text": "Clear, visual and actionable findings."
+        "title": "Share",
+        "text": "Clear, visual findings for whoever decides."
+      },
+      {
+        "title": "Act",
+        "text": "Concrete recommendations and next steps."
       }
     ]
   },

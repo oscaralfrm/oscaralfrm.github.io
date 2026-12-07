@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { projectSchema } from '../../src/content/schema';
-import { langs } from '../../src/i18n/utils';
+import { getTranslations, langs } from '../../src/i18n/utils';
 
 /**
  * Valida el contenido real (los .mdx) sin levantar Astro: frontmatter contra el esquema,
@@ -37,15 +37,20 @@ describe('contenido de proyectos', () => {
     files.es.forEach((f) => expect(f).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*\.mdx$/));
   });
 
-  describe.each(all)('$lang/$file', ({ frontmatter, body }) => {
+  describe.each(all)('$lang/$file', ({ lang, frontmatter, body }) => {
     it('el frontmatter cumple el esquema', () => {
       const result = projectSchema.safeParse(frontmatter);
       expect(result.success ? [] : result.error.issues).toEqual([]);
     });
 
-    it('sigue el marco de trabajo: 5 secciones numeradas en orden', () => {
+    it('sigue el marco de 6 fases de Google: 6 secciones numeradas en orden', () => {
       const headings = [...body.matchAll(/^## (\d)\. /gm)].map((m) => Number(m[1]));
-      expect(headings).toEqual([1, 2, 3, 4, 5]);
+      expect(headings).toEqual([1, 2, 3, 4, 5, 6]);
+    });
+
+    it('cada sección se llama como la fase del marco de la Home (mismo idioma)', () => {
+      const titles = [...body.matchAll(/^## \d\. (.+)$/gm)].map((m) => m[1].trim());
+      expect(titles).toEqual(getTranslations(lang).framework.steps.map((s) => s.title));
     });
 
     it('solo usa componentes MDX disponibles en la página', () => {

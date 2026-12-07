@@ -5,6 +5,7 @@ import Badge from '../components/ui/Badge.astro';
 import Button from '../components/ui/Button.astro';
 import Chip from '../components/ui/Chip.astro';
 import GrassWave from '../components/ui/GrassWave.astro';
+import Mascot from '../components/ui/Mascot.astro';
 import type { ProjectData } from '../content/schema';
 import { getTranslations, localizePath, type Lang } from '../i18n/utils';
 import { areaTone, statusTone } from '../lib/projects';
@@ -12,7 +13,7 @@ import { sections } from '../data/site';
 
 /**
  * Plantilla de página de proyecto: cabecera con la pregunta, metadatos y enlaces;
- * debajo, el contenido MDX (sigue el marco: Pregunta → Datos → Exploración → Modelado → Comunicación).
+ * debajo, el contenido MDX (sigue el marco de 6 fases: Preguntar → Preparar → Procesar → Analizar → Compartir → Actuar).
  */
 type Props = { project: ProjectData; lang?: Lang };
 
@@ -31,64 +32,74 @@ const links = [
   <article aria-labelledby="project-title">
     <header class="sky relative overflow-hidden px-5 pb-24 pt-8 md:px-6 md:pb-32 md:pt-12">
       <GrassWave height={80} />
-      <div class="relative mx-auto flex max-w-[860px] flex-col gap-5">
-        <a
-          href={localizePath(`/#${sections.projects}`, lang)}
-          class="inline-flex min-h-11 items-center gap-1.5 self-start text-sm font-semibold text-hoja-700 no-underline hover:underline"
-        >
-          <ArrowLeft aria-hidden="true" size={16} />
-          {t.projects.back}
-        </a>
-
-        <div class="flex flex-wrap gap-2">
-          <Badge tone={areaTone[project.area]}>{t.projects.areas[project.area]} · {project.domain}</Badge>
-          <Badge tone={statusTone[project.status]}>{t.projects.statuses[project.status]}</Badge>
-        </div>
-
-        <h1 id="project-title" class="m-0 text-[34px] leading-[1.1] font-extrabold tracking-[-0.02em] md:text-[52px]">
-          {project.title}
-        </h1>
-
-        <p class="m-0 max-w-[700px] text-lg leading-relaxed text-bosque-texto md:text-xl">
-          <span class="sr-only">{t.projects.question}: </span>{project.question}
-        </p>
-
-        <dl class="m-0 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
-          <div class="flex items-center gap-2">
-            <dt class="font-mono text-xs font-semibold uppercase tracking-[.06em] text-musgo">{t.projects.year}</dt>
-            <dd class="m-0 font-semibold text-bosque">{project.year}</dd>
+      <div class="relative mx-auto grid max-w-[1200px] items-center gap-8 lg:grid-cols-[minmax(0,860px)_1fr]">
+        <div class="flex min-w-0 flex-col gap-5">
+          <a
+            href={localizePath(`/#${sections.projects}`, lang)}
+            class="inline-flex min-h-11 items-center gap-1.5 self-start text-sm font-semibold text-hoja-700 no-underline hover:underline"
+          >
+            <ArrowLeft aria-hidden="true" size={16} />
+            {t.projects.back}
+          </a>
+  
+          <div class="flex flex-wrap gap-2">
+            <Badge tone={areaTone[project.area]}>{t.projects.areas[project.area]} · {project.domain}</Badge>
+            <Badge tone={statusTone[project.status]}>{t.projects.statuses[project.status]}</Badge>
           </div>
+  
+          <h1 id="project-title" class="m-0 text-[34px] leading-[1.1] font-extrabold tracking-[-0.02em] md:text-[52px]">
+            {project.title}
+          </h1>
+  
+          <p class="m-0 max-w-[700px] text-lg leading-relaxed text-bosque-texto md:text-xl">
+            <span class="sr-only">{t.projects.question}: </span>{project.question}
+          </p>
+  
+          <dl class="m-0 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+            <div class="flex items-center gap-2">
+              <dt class="font-mono text-xs font-semibold uppercase tracking-[.06em] text-musgo">{t.projects.year}</dt>
+              <dd class="m-0 font-semibold text-bosque">{project.year}</dd>
+            </div>
+            {
+              project.teamSize && (
+                <div class="flex items-center gap-2" data-team>
+                  <dt class="font-mono text-xs font-semibold uppercase tracking-[.06em] text-musgo">{t.projects.team}</dt>
+                  <dd class="m-0 font-semibold text-bosque">{t.projects.teamSize.replace('{n}', String(project.teamSize))}</dd>
+                </div>
+              )
+            }
+            <div class="flex flex-wrap items-center gap-2">
+              <dt class="font-mono text-xs font-semibold uppercase tracking-[.06em] text-musgo">{t.projects.stack}</dt>
+              {project.stack.map((tech) => <dd class="m-0"><Chip>{tech}</Chip></dd>)}
+            </div>
+          </dl>
+  
           {
-            project.teamSize && (
-              <div class="flex items-center gap-2" data-team>
-                <dt class="font-mono text-xs font-semibold uppercase tracking-[.06em] text-musgo">{t.projects.team}</dt>
-                <dd class="m-0 font-semibold text-bosque">{t.projects.teamSize.replace('{n}', String(project.teamSize))}</dd>
-              </div>
+            links.length > 0 && (
+              <ul aria-label={t.projects.links} role="list" class="m-0 flex list-none flex-wrap gap-3 p-0">
+                {links.map((link, i) => (
+                  <li>
+                    <Button href={link.href} variant={i === 0 ? 'primary' : 'glass'} rel="noopener">
+                      {link.label}
+                    </Button>
+                  </li>
+                ))}
+              </ul>
             )
           }
-          <div class="flex flex-wrap items-center gap-2">
-            <dt class="font-mono text-xs font-semibold uppercase tracking-[.06em] text-musgo">{t.projects.stack}</dt>
-            {project.stack.map((tech) => <dd class="m-0"><Chip>{tech}</Chip></dd>)}
-          </div>
-        </dl>
-
-        {
-          links.length > 0 && (
-            <ul aria-label={t.projects.links} role="list" class="m-0 flex list-none flex-wrap gap-3 p-0">
-              {links.map((link, i) => (
-                <li>
-                  <Button href={link.href} variant={i === 0 ? 'primary' : 'glass'} rel="noopener">
-                    {link.label}
-                  </Button>
-                </li>
-              ))}
-            </ul>
-          )
-        }
+        </div>
+        <!-- analyst1 (zorro con jetpack) al lado de la cabecera; solo en pantallas anchas. -->
+        <div class="hidden justify-self-center lg:block" data-case-mascot="header">
+          <Mascot pose="analyst1" alt="" width={300} class="block w-[clamp(220px,22vw,300px)]" />
+        </div>
       </div>
     </header>
 
     <div class="prose-aero mx-auto max-w-[760px] px-5 pb-16 pt-4 md:px-6 md:pb-24">
+      <!-- analyst2 (zorro con la laptop) encabeza el caso, antes de "1. Preguntar". -->
+      <div class="flex justify-center pb-2" data-case-mascot="content">
+        <Mascot pose="analyst2" alt="" width={220} class="block w-[clamp(150px,36vw,220px)]" />
+      </div>
       <slot />
     </div>
   </article>

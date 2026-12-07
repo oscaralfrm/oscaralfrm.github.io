@@ -12,17 +12,17 @@ describe('<Framework />', () => {
     expect(section.querySelector('h2#framework-title')).toHaveTextContent('Cada etapa tiene un porqué');
   });
 
-  it('lista los 5 pasos en orden, en una lista ordenada', async () => {
+  it('lista las 6 fases de Google en orden, en una lista ordenada', async () => {
     const { root } = await render();
     const steps = [...root.querySelectorAll('ol > li h3')].map((h) => h.textContent);
-    expect(steps).toEqual(['Pregunta', 'Datos', 'Exploración', 'Modelado', 'Comunicación']);
+    expect(steps).toEqual(['Preguntar', 'Preparar', 'Procesar', 'Analizar', 'Compartir', 'Actuar']);
     expect(root.querySelector('ol')).toHaveAttribute('role', 'list');
   });
 
   it('los números son decorativos (el orden ya lo da la lista) y usan gloss', async () => {
     const { root } = await render();
     const numbers = [...root.querySelectorAll('ol > li > span')];
-    expect(numbers.map((n) => n.textContent?.trim())).toEqual(['1', '2', '3', '4', '5']);
+    expect(numbers.map((n) => n.textContent?.trim())).toEqual(['1', '2', '3', '4', '5', '6']);
     numbers.forEach((n) => {
       expect(n).toHaveAttribute('aria-hidden', 'true');
       expect(n).toHaveClass('gloss');
@@ -39,7 +39,7 @@ describe('<Framework />', () => {
 
   it('en inglés traduce los pasos', async () => {
     const { root } = await render('en');
-    expect(root.querySelector('ol > li h3')).toHaveTextContent('Question');
+    expect(root.querySelector('ol > li h3')).toHaveTextContent('Ask');
     expect(root.querySelector('h2')).toHaveTextContent('Every step has a reason');
   });
 
