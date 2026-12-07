@@ -1,23 +1,20 @@
 ---
 import { Image } from 'astro:assets';
-import analyst1 from '../../assets/mascot/analyst1.png';
-import analyst2 from '../../assets/mascot/analyst2.png';
 import analyst3 from '../../assets/mascot/analyst3.png';
 
 /**
  * La mascota del portafolio (zorro astronauta), optimizada con <Image /> (WebP + srcset).
- * - analyst1: jetpack sobre una base de datos → sección Proyectos
- * - analyst2: con la laptop → hero
- * - analyst3: volando en horizontal → footer
- * `alt=""` la marca como decorativa; en el hero va con descripción.
+ * Hoy hay una sola pose: analyst3, volando en horizontal, en el footer.
+ * Para sumar otra: agregar el PNG en src/assets/mascot/ y sumarlo a `poses`.
+ * `alt=""` la marca como decorativa.
  */
-export const poses = { analyst1, analyst2, analyst3 } as const;
+export const poses = { analyst3 } as const;
 export type Pose = keyof typeof poses;
 
 type Props = {
   pose: Pose;
   alt: string;
-  /** Ancho máximo al que se muestra, en px CSS. Genera 1x y 2x. */
+  /** Ancho máximo al que se muestra, en px CSS. Genera 0.5x, 1x y 2x. */
   width: number;
   /** Atributo sizes; por defecto, el ancho fijo. */
   sizes?: string;

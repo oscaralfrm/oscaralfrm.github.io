@@ -4,7 +4,7 @@ import Bubbles from '../ui/Bubbles.astro';
 import Button from '../ui/Button.astro';
 import Chip from '../ui/Chip.astro';
 import GrassWave from '../ui/GrassWave.astro';
-import Mascot from '../ui/Mascot.astro';
+import NotebookWindow from './NotebookWindow.astro';
 import { getTranslations, type Lang } from '../../i18n/utils';
 import { sections, site } from '../../data/site';
 
@@ -14,7 +14,7 @@ const { lang = 'es' } = Astro.props;
 const t = getTranslations(lang);
 
 const bubbles = [
-  // Escritorio: arriba a la derecha, junto a la mascota y sobre el pasto; nunca sobre el texto.
+  // Escritorio: alrededor de la ventana de notebook y sobre el pasto; nunca sobre el texto.
   { size: 140, right: '3%', top: '40px', class: 'hidden md:block' },
   { size: 64, right: '36%', top: '24px', class: 'hidden md:block' },
   { size: 36, right: '4%', top: '420px', class: 'hidden md:block' },
@@ -22,6 +22,12 @@ const bubbles = [
   { size: 84, right: '-14px', top: '20px', class: 'md:hidden' },
   { size: 34, right: '70px', top: '120px', class: 'md:hidden' },
 ];
+
+const code = `
+import pandas as pd
+df = pd.read_csv("datos.csv")
+df.groupby("anio")["valor"].sum().plot()
+`;
 ---
 
 <section
@@ -59,15 +65,17 @@ const bubbles = [
       </ul>
     </div>
 
-    <div class="flex min-w-0 flex-[1_1_380px] justify-center" data-hero-art>
-      <Mascot
-        pose="analyst2"
-        alt={t.hero.mascotAlt}
-        width={460}
-        sizes="(min-width: 768px) 460px, 260px"
-        priority
-        class="w-[260px] drop-shadow-[0_18px_30px_rgb(20_67_47/.18)] md:w-full md:max-w-[460px]"
-      />
-    </div>
+    <NotebookWindow filename="analisis.ipynb" code={code} class="hidden min-w-0 flex-[1_1_380px] md:block">
+      <svg role="img" aria-label={t.notebook.chartLabel} viewBox="0 0 360 150" class="block h-auto w-full">
+        <line x1="0" y1="130" x2="360" y2="130" stroke="#CFE3D2"></line>
+        <line x1="0" y1="90" x2="360" y2="90" stroke="#E4EFE5"></line>
+        <line x1="0" y1="50" x2="360" y2="50" stroke="#E4EFE5"></line>
+        <path d="M0 118 L40 110 L80 112 L120 96 L160 98 L200 78 L240 70 L280 58 L320 44 L360 30 L360 130 L0 130 Z" fill="#A8E063" opacity=".35"></path>
+        <path d="M0 118 L40 110 L80 112 L120 96 L160 98 L200 78 L240 70 L280 58 L320 44 L360 30" fill="none" stroke="#3FA34D" stroke-width="3" stroke-linejoin="round"></path>
+        <path d="M0 124 L40 122 L80 116 L120 117 L160 108 L200 104 L240 100 L280 92 L320 90 L360 82" fill="none" stroke="#2EC4B6" stroke-width="2.5" stroke-dasharray="6 5"></path>
+        <circle cx="360" cy="30" r="5" fill="#FFFFFF" stroke="#3FA34D" stroke-width="3"></circle>
+      </svg>
+      <p class="m-0 mt-1.5 text-[11px] font-medium text-musgo">{t.notebook.caption}</p>
+    </NotebookWindow>
   </div>
 </section>

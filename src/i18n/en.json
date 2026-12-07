@@ -29,8 +29,7 @@
     "lead": "I'm Oscar, a final-year Information Systems Engineering student at UTN FRC. I analyze data, build models and develop software so that information reaches decision-makers clearly.",
     "ctaProjects": "See projects",
     "ctaCv": "Download résumé",
-    "stackLabel": "Main stack",
-    "mascotAlt": "The portfolio mascot: an astronaut fox analyzing data clusters on a laptop"
+    "stackLabel": "Main stack"
   },
   "notebook": {
     "chartLabel": "Illustrative line chart: one series rises steadily while a dashed one follows below",

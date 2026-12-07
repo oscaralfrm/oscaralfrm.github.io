@@ -29,8 +29,7 @@
     "lead": "Soy Oscar, estudiante de último año de Ingeniería en Sistemas de Información en la UTN FRC. Analizo datos, construyo modelos y desarrollo software para que la información llegue clara a quien tiene que decidir.",
     "ctaProjects": "Ver proyectos",
     "ctaCv": "Descargar CV",
-    "stackLabel": "Stack principal",
-    "mascotAlt": "La mascota del portafolio: un zorro astronauta que analiza clusters de datos en su laptop"
+    "stackLabel": "Stack principal"
   },
   "notebook": {
     "chartLabel": "Gráfico de líneas ilustrativo: una serie sube de forma sostenida y otra, punteada, la acompaña más abajo",

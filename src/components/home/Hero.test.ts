@@ -50,13 +50,17 @@ describe('<Hero />', () => {
     expect([...list.querySelectorAll('li')].map((li) => li.textContent?.trim())).toEqual([...site.stack]);
   });
 
-  it('acompaña el texto con la mascota de la laptop, descrita y con carga prioritaria', async () => {
+  it('incluye la ventana de notebook con un gráfico accesible (solo escritorio)', async () => {
     const { root } = await render();
-    const img = root.querySelector('[data-hero-art] img')!;
-    expect(img).toHaveAttribute('data-mascot', 'analyst2');
-    expect(img.getAttribute('alt')).toMatch(/zorro astronauta/i);
-    expect(img).toHaveAttribute('loading', 'eager');
-    expect(img).toHaveAttribute('fetchpriority', 'high');
+    const notebook = root.querySelector('[data-notebook]')!;
+    expect(notebook).toHaveClass('hidden', 'md:block');
+    expect(notebook).toHaveTextContent('analisis.ipynb');
+    expect(notebook.querySelector('svg[role="img"]')?.getAttribute('aria-label')).toMatch(/Gráfico de líneas/);
+  });
+
+  it('no muestra ninguna mascota (la única va en el footer)', async () => {
+    const { root } = await render();
+    expect(root.querySelector('[data-mascot]')).toBeNull();
   });
 
   it('las burbujas son decorativas y no hay más de 4 por tamaño de pantalla', async () => {
@@ -72,12 +76,12 @@ describe('<Hero />', () => {
     expect(root.querySelectorAll('svg[aria-hidden="true"][preserveAspectRatio="none"]')).toHaveLength(2);
   });
 
-  it('en inglés traduce textos, alt de la mascota y descarga el CV en inglés', async () => {
+  it('en inglés traduce textos, el gráfico y descarga el CV en inglés', async () => {
     const { root } = await render('en');
     expect(root.querySelector('h1')).toHaveTextContent('Data for decisions that make things better.');
     expect(root.querySelector('ul[aria-label="Main stack"]')).not.toBeNull();
     expect(linkByText(root, 'Download résumé')).toHaveAttribute('href', site.cv.en);
-    expect(root.querySelector('[data-hero-art] img')?.getAttribute('alt')).toMatch(/astronaut fox/i);
+    expect(root.querySelector('[data-notebook] svg')?.getAttribute('aria-label')).toMatch(/Illustrative line chart/);
   });
 
   it.each(['es', 'en'] as const)('no tiene violaciones de accesibilidad (%s)', async (lang) => {
