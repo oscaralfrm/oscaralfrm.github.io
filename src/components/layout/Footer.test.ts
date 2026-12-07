@@ -26,12 +26,21 @@ describe('<Footer />', () => {
     expect(en.root.querySelector('footer')).toHaveTextContent('Built with Astro + React · GitHub Pages');
   });
 
-  it('la mascota va centrada, debajo de la línea horizontal', async () => {
+  it('debajo de la línea, una fila: créditos, mascota en el centro y stack', async () => {
     const { root } = await renderAstro(Footer);
-    const line = root.querySelector('footer > .border-t')!;
-    const art = line.firstElementChild!;
+    const row = root.querySelector('footer > [data-footer-row]')!;
+    expect(row).toHaveClass('border-t', 'items-center', 'lg:grid-cols-[1fr_auto_1fr]');
+    const [credits, art, stack] = [...row.children];
+    expect(credits).toHaveTextContent('©');
     expect(art).toHaveAttribute('data-footer-art');
-    expect(art).toHaveClass('justify-center');
+    expect(stack).toHaveTextContent('Astro');
+    // En escritorio la mascota queda en la columna central.
+    expect(art).toHaveClass('lg:order-2');
+  });
+
+  it('el tamaño de la mascota se adapta al viewport, con un mínimo y un máximo', async () => {
+    const { root } = await renderAstro(Footer);
+    expect(root.querySelector('[data-footer-art] img')).toHaveClass('w-[clamp(112px,12vw,168px)]');
   });
 
   it('incluye la mascota volando, decorativa y con carga diferida', async () => {

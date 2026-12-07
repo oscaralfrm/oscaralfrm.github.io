@@ -10,14 +10,22 @@ const t = getTranslations(lang);
 const year = new Date().getFullYear();
 ---
 
+<!--
+  Una sola fila debajo de la línea: créditos a la izquierda, el zorro en el centro y el stack a la derecha,
+  todo centrado en vertical. El zorro escala con el viewport (clamp) para acompañar al texto sin dominarlo.
+  Hasta 1024 px las tres piezas se apilan centradas, con el zorro arriba.
+-->
 <footer class="mx-auto max-w-[1200px] px-6 pb-10 pt-10">
-  <div class="border-t border-bosque/10 pt-6">
-    <div class="flex justify-center" data-footer-art>
-      <Mascot pose="analyst3" alt="" width={320} class="w-[220px] md:w-[320px]" />
+  <div
+    class="grid grid-cols-1 items-center justify-items-center gap-3 border-t border-bosque/10 pt-6 text-sm text-musgo lg:grid-cols-[1fr_auto_1fr] lg:gap-6"
+    data-footer-row
+  >
+    <span class="order-2 text-center lg:order-1 lg:justify-self-start lg:whitespace-nowrap lg:text-left">
+      © {year} {site.name} · <a href={site.github} class="text-musgo">{site.handle}</a>
+    </span>
+    <div class="order-1 lg:order-2" data-footer-art>
+      <Mascot pose="analyst3" alt="" width={168} class="block w-[clamp(112px,12vw,168px)]" />
     </div>
-    <div class="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2 text-center text-sm text-musgo md:justify-between md:text-left">
-      <span>© {year} {site.name} · <a href={site.github} class="text-musgo">{site.handle}</a></span>
-      <span class="font-mono">{t.footer.builtWith}</span>
-    </div>
+    <span class="order-3 text-center font-mono lg:justify-self-end lg:whitespace-nowrap lg:text-right">{t.footer.builtWith}</span>
   </div>
 </footer>
