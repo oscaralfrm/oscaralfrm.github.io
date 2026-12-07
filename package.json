@@ -15,7 +15,8 @@
     "test:coverage": "vitest run --coverage",
     "check": "astro check",
     "verify": "npm run check && npm test && npm run build && npm run test:dist",
-    "test:dist": "vitest run --config vitest.dist.config.ts"
+    "test:dist": "vitest run --config vitest.dist.config.ts",
+    "favicons": "node scripts/generate-favicons.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.10",

@@ -10,12 +10,14 @@ const t = getTranslations(lang);
 const year = new Date().getFullYear();
 ---
 
-<footer class="mx-auto max-w-[1200px] px-6 pb-10 pt-6">
-  <div class="flex justify-end" data-footer-art>
-    <Mascot pose="analyst3" alt="" width={320} class="w-[220px] md:w-[320px]" />
-  </div>
-  <div class="mt-2 flex flex-wrap justify-between gap-3 border-t border-bosque/10 pt-6 text-sm text-musgo">
-    <span>© {year} {site.name} · <a href={site.github} class="text-musgo">{site.handle}</a></span>
-    <span class="font-mono">{t.footer.builtWith}</span>
+<footer class="mx-auto max-w-[1200px] px-6 pb-10 pt-10">
+  <div class="border-t border-bosque/10 pt-6">
+    <div class="flex justify-center" data-footer-art>
+      <Mascot pose="analyst3" alt="" width={320} class="w-[220px] md:w-[320px]" />
+    </div>
+    <div class="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2 text-center text-sm text-musgo md:justify-between md:text-left">
+      <span>© {year} {site.name} · <a href={site.github} class="text-musgo">{site.handle}</a></span>
+      <span class="font-mono">{t.footer.builtWith}</span>
+    </div>
   </div>
 </footer>

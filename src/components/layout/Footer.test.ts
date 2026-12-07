@@ -26,6 +26,14 @@ describe('<Footer />', () => {
     expect(en.root.querySelector('footer')).toHaveTextContent('Built with Astro + React · GitHub Pages');
   });
 
+  it('la mascota va centrada, debajo de la línea horizontal', async () => {
+    const { root } = await renderAstro(Footer);
+    const line = root.querySelector('footer > .border-t')!;
+    const art = line.firstElementChild!;
+    expect(art).toHaveAttribute('data-footer-art');
+    expect(art).toHaveClass('justify-center');
+  });
+
   it('incluye la mascota volando, decorativa y con carga diferida', async () => {
     const { root } = await renderAstro(Footer);
     const img = root.querySelector('[data-footer-art] img')!;

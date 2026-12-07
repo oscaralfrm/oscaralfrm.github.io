@@ -50,7 +50,8 @@ describe('<BaseLayout />', () => {
   it('tiene viewport y favicon', async () => {
     const { document } = await renderAstro(BaseLayout, { request: request() });
     expect(meta(document, 'meta[name="viewport"]')).toContain('width=device-width');
-    expect(document.querySelector('link[rel="icon"]')).toHaveAttribute('href', '/favicon.svg');
+    expect(document.querySelector('link[rel="icon"]')).toHaveAttribute('href', '/favicon-32.png');
+    expect(document.querySelector('link[rel="apple-touch-icon"]')).toHaveAttribute('href', '/apple-touch-icon.png');
   });
 
   it('estructura: skip link → header → main#contenido (con el slot) → footer', async () => {

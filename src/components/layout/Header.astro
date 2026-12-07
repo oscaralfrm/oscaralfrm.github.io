@@ -1,6 +1,7 @@
 ---
 import Button from '../ui/Button.astro';
 import LangSwitch from '../ui/LangSwitch.astro';
+import Logo from '../ui/Logo.astro';
 import MobileMenu from './MobileMenu';
 import { getTranslations, localizePath, type Lang } from '../../i18n/utils';
 import { sections, site } from '../../data/site';
@@ -24,7 +25,7 @@ const cta = { href: anchor(sections.contact), label: t.nav.cta };
 <header class="glass sticky top-0 z-20 rounded-none! border-x-0! border-t-0! px-[18px] py-3.5 md:px-6">
   <div class="mx-auto flex max-w-[1200px] items-center justify-between gap-4">
     <a href={home} class="flex min-h-11 items-center gap-2.5 no-underline">
-      <span aria-hidden="true" class="gloss inline-block size-[26px] shrink-0 rounded-full md:size-8"></span>
+      <Logo size={32} class="size-7 md:size-8" />
       <span class="font-display text-base font-extrabold text-bosque md:text-lg">{site.name}</span>
     </a>
 

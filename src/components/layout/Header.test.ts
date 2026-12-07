@@ -14,12 +14,12 @@ describe('<Header />', () => {
     expect(root.querySelector('header')).toHaveClass('glass', 'sticky', 'top-0');
   });
 
-  it('el logo enlaza a la home del idioma y el círculo es decorativo', async () => {
+  it('el logo enlaza a la home del idioma y la imagen es decorativa (el nombre ya es el texto)', async () => {
     const es = await render('es');
     const logo = es.root.querySelector('header > div > a')!;
     expect(logo).toHaveAttribute('href', '/');
     expect(logo).toHaveTextContent('Oscar Romero');
-    expect(logo.querySelector('.gloss')).toHaveAttribute('aria-hidden', 'true');
+    expect(logo.querySelector('img[data-logo]')).toHaveAttribute('alt', '');
 
     const en = await render('en');
     expect(en.root.querySelector('header > div > a')).toHaveAttribute('href', '/en/');

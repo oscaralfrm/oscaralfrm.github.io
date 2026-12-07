@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../../assets/brand/logo.png';
+
+/**
+ * Logo de oscaralfrm (hexágono verde con "O"), optimizado a WebP en 1x y 2x.
+ * Por defecto es decorativo (`alt=""`): va junto al nombre, que ya es el texto del enlace.
+ */
+type Props = { size?: number; alt?: string; class?: string };
+
+const { size = 32, alt = '', class: className } = Astro.props;
+---
+
+<Image
+  src={logo}
+  alt={alt}
+  width={size}
+  height={size}
+  densities={[1, 2]}
+  format="webp"
+  loading="eager"
+  data-logo
+  class:list={['shrink-0 select-none', className]}
+  draggable="false"
+/>
