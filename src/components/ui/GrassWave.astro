@@ -1,0 +1,22 @@
+---
+/**
+ * Pasto ondulado al pie de una sección: 3 capas (lima 45%, hoja 35%, crema).
+ * La capa crema funde la sección con la siguiente.
+ */
+type Props = { height?: number; class?: string };
+
+const { height = 160, class: className } = Astro.props;
+---
+
+<svg
+  aria-hidden="true"
+  focusable="false"
+  viewBox="0 0 1440 160"
+  preserveAspectRatio="none"
+  class:list={['pointer-events-none absolute inset-x-0 bottom-0 w-full', className]}
+  style={`height:${height}px`}
+>
+  <path d="M0 90 C 240 40, 480 130, 760 80 S 1220 40, 1440 70 L1440 160 L0 160 Z" fill="var(--color-lima)" opacity=".45"></path>
+  <path d="M0 120 C 300 80, 560 150, 860 110 S 1260 90, 1440 115 L1440 160 L0 160 Z" fill="var(--color-hoja)" opacity=".35"></path>
+  <path d="M0 145 C 360 125, 720 160, 1080 138 S 1360 140, 1440 142 L1440 160 L0 160 Z" fill="var(--color-crema)"></path>
+</svg>

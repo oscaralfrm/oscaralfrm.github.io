@@ -1,0 +1,45 @@
+---
+/**
+ * Encabezado de sección: eyebrow mono ("01 · PROYECTOS") + H2 + bajada opcional.
+ * El `id` va en el H2 para que la sección lo use en `aria-labelledby`.
+ */
+type Props = {
+  id: string;
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  tone?: 'dark' | 'light';
+  class?: string;
+};
+
+const { id, eyebrow, title, description, tone = 'dark', class: className } = Astro.props;
+const light = tone === 'light';
+---
+
+<div class:list={['flex max-w-[720px] flex-col gap-2', className]}>
+  {
+    eyebrow && (
+      <span
+        class:list={[
+          'font-mono text-[13px] font-semibold uppercase tracking-[.06em]',
+          light ? 'text-lima' : 'text-hoja-700',
+        ]}
+      >
+        {eyebrow}
+      </span>
+    )
+  }
+  <h2
+    id={id}
+    class:list={['m-0 text-[28px] font-extrabold md:text-[40px]', light && 'text-white!']}
+  >
+    {title}
+  </h2>
+  {
+    description && (
+      <p class:list={['m-0 text-[17px] leading-relaxed', light ? 'text-[#D6EEDD]' : 'text-bosque-texto']}>
+        {description}
+      </p>
+    )
+  }
+</div>

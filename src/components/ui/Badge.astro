@@ -1,0 +1,40 @@
+---
+import { badgeTones, type BadgeTone } from '../../design/tokens';
+
+/**
+ * Pastilla de estado o categoría.
+ * - `tone`: colores del lienzo (todos verificados con contraste AA en tokens.test.ts).
+ * - `variant="glass"`: la pastilla de vidrio del hero, con punto de estado opcional (`dot`).
+ */
+type Props = {
+  tone?: BadgeTone;
+  variant?: 'solid' | 'glass';
+  dot?: boolean;
+  class?: string;
+};
+
+const { tone = 'green', variant = 'solid', dot = false, class: className } = Astro.props;
+const { bg, fg } = badgeTones[tone];
+const style = variant === 'solid' ? `background:${bg};color:${fg}` : undefined;
+---
+
+<span
+  class:list={[
+    'inline-flex items-center gap-2 rounded-full font-semibold',
+    variant === 'solid' ? 'px-2.5 py-[5px] text-xs' : 'glass px-3.5 py-2 text-[13px] text-bosque',
+    className,
+  ]}
+  style={style}
+  data-tone={variant === 'solid' ? tone : undefined}
+>
+  {
+    dot && (
+      <span
+        aria-hidden="true"
+        data-dot
+        class="size-2 shrink-0 rounded-full bg-hoja shadow-[0_0_0_4px_rgb(63_163_77/.2)]"
+      />
+    )
+  }
+  <slot />
+</span>

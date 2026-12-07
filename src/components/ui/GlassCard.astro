@@ -1,0 +1,26 @@
+---
+/**
+ * Contenedor de vidrio esmerilado. Regla: como máximo un nivel de vidrio sobre otro,
+ * y nunca sobre fondo blanco liso (ahí no se nota).
+ */
+type Tag = 'div' | 'article' | 'li' | 'section' | 'aside' | 'figure';
+type Props = {
+  as?: Tag;
+  hover?: boolean;
+  class?: string;
+  [key: string]: unknown;
+};
+
+const { as: Tag = 'div', hover = false, class: className, ...rest } = Astro.props;
+---
+
+<Tag
+  class:list={[
+    'glass rounded-[var(--radius-card)]',
+    hover && 'transition-transform duration-200 hover:-translate-y-1',
+    className,
+  ]}
+  {...rest}
+>
+  <slot />
+</Tag>

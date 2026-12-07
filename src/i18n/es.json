@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "title": "Oscar Romero · Análisis y ciencia de datos",
+    "description": "Portafolio de Oscar Romero: proyectos de análisis de datos, machine learning y visualización, contados como preguntas con impacto."
+  },
+  "a11y": {
+    "skipToContent": "Saltar al contenido"
+  },
+  "nav": {
+    "label": "Principal",
+    "mobileLabel": "Menú",
+    "home": "Inicio",
+    "projects": "Proyectos",
+    "framework": "Marco de trabajo",
+    "about": "Sobre mí",
+    "contact": "Contacto",
+    "cta": "Contactar",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú"
+  },
+  "hero": {
+    "status": "Abierto a pasantías y primeros roles · Córdoba / Remoto",
+    "statusShort": "Abierto a pasantías · Remoto",
+    "titleStart": "Datos para decisiones que dejan",
+    "titleAccent": "algo mejor",
+    "lead": "Soy Oscar, estudiante de Ingeniería en Sistemas de Información en la UTN FRC. Analizo datos, construyo modelos y desarrollo software para que la información llegue clara a quien tiene que decidir.",
+    "ctaProjects": "Ver proyectos",
+    "ctaCv": "Descargar CV",
+    "stackLabel": "Stack principal"
+  },
+  "notebook": {
+    "chartLabel": "Gráfico de líneas ilustrativo: una serie sube de forma sostenida y otra, punteada, la acompaña más abajo",
+    "caption": "Vista previa ilustrativa"
+  },
+  "footer": {
+    "builtWith": "Hecho con Astro + React · GitHub Pages"
+  }
+}

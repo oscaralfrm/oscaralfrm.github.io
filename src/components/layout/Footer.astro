@@ -1,0 +1,15 @@
+---
+import { getTranslations, type Lang } from '../../i18n/utils';
+import { site } from '../../data/site';
+
+type Props = { lang?: Lang };
+
+const { lang = 'es' } = Astro.props;
+const t = getTranslations(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-3 px-6 pb-10 pt-8 text-sm text-musgo">
+  <span>© {year} {site.name} · <a href={site.github} class="text-musgo">{site.handle}</a></span>
+  <span class="font-mono">{t.footer.builtWith}</span>
+</footer>

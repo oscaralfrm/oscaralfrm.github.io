@@ -1,0 +1,51 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Variant = 'primary' | 'glass' | 'outline' | 'lime' | 'ghost-light';
+type Size = 'sm' | 'md';
+
+type Props = {
+  variant?: Variant;
+  size?: Size;
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  class?: string;
+} & Omit<HTMLAttributes<'a'> & HTMLAttributes<'button'>, 'type' | 'class'>;
+
+const { variant = 'primary', size = 'md', href, type = 'button', class: className, ...rest } = Astro.props;
+
+const variants: Record<Variant, string> = {
+  primary: 'gloss text-white! hover:brightness-105',
+  glass: 'glass text-bosque hover:bg-white/70',
+  outline: 'border border-[#CFE3D2] bg-white text-bosque hover:border-hoja',
+  lime: 'bg-lima text-bosque! shadow-[inset_0_1px_0_rgb(255_255_255/.6)] hover:brightness-105',
+  'ghost-light': 'border border-white/50 text-white! hover:bg-white/10',
+};
+
+const sizes: Record<Size, string> = {
+  sm: 'min-h-11 px-[18px] text-sm',
+  md: 'min-h-12 px-6 text-base',
+};
+
+const classes = [
+  'inline-flex items-center justify-center gap-2 rounded-full font-semibold no-underline',
+  'transition-[filter,background-color,border-color] duration-200 cursor-pointer',
+  variants[variant],
+  sizes[size],
+  className,
+]
+  .filter(Boolean)
+  .join(' ');
+---
+
+{
+  href ? (
+    <a href={href} class={classes} data-variant={variant} {...rest}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class={classes} data-variant={variant} {...rest}>
+      <slot />
+    </button>
+  )
+}

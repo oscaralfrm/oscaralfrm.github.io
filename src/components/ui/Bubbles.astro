@@ -1,0 +1,28 @@
+---
+/**
+ * Burbujas decorativas (2 a 4 por sección, nunca sobre el texto).
+ * El contenedor padre necesita `position: relative` y `overflow: hidden`.
+ */
+export type Bubble = {
+  size: number;
+  top?: string;
+  bottom?: string;
+  left?: string;
+  right?: string;
+  opacity?: number;
+  /** Clases extra, por ejemplo `hidden md:block` para ocultarla en mobile. */
+  class?: string;
+};
+
+type Props = { items: Bubble[] };
+
+const { items } = Astro.props;
+
+const toStyle = ({ size, top, bottom, left, right, opacity }: Bubble) =>
+  Object.entries({ width: `${size}px`, height: `${size}px`, top, bottom, left, right, opacity })
+    .filter(([, v]) => v !== undefined)
+    .map(([k, v]) => `${k}:${v}`)
+    .join(';');
+---
+
+{items.map((b) => <span class:list={['bubble', b.class]} aria-hidden="true" style={toStyle(b)} />)}

@@ -1,0 +1,86 @@
+@import "tailwindcss";
+@import "@fontsource-variable/montserrat";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* Mantener sincronizado con src/design/tokens.ts (lo verifica tokens.test.ts) */
+@theme {
+  --color-crema: #F6F8F1;
+  --color-bosque: #14432F;
+  --color-bosque-texto: #35554A;
+  --color-musgo: #4E6B60;
+  --color-hoja: #3FA34D;
+  --color-hoja-600: #2F8A3D;
+  --color-hoja-700: #1F6B2C;
+  --color-gloss-mid: #2A7F38;
+  --color-lima: #A8E063;
+  --color-aqua: #2EC4B6;
+  --color-cielo: #7CCFF0;
+  --color-sol: #FFD866;
+  --color-noche: #0C1F18;
+  --color-code-keyword: #1B6F65;
+
+  --font-display: "Montserrat Variable", sans-serif;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", monospace;
+
+  --radius-card: 24px;
+  --shadow-aero: inset 0 1px 0 rgb(255 255 255 / .9), 0 12px 40px rgb(20 67 47 / .10);
+}
+
+/* --- Utilidades Frutiger Aero --- */
+@utility glass {
+  background: rgb(255 255 255 / .55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgb(255 255 255 / .8);
+  box-shadow: var(--shadow-aero);
+}
+
+/* Degradado más oscuro que el del lienzo: el texto blanco de 14–16px necesita ≥ 4.5:1 */
+@utility gloss {
+  background: linear-gradient(180deg, #3B9A48 0%, var(--color-gloss-mid) 50%, #22702F 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .45), 0 6px 16px rgb(63 163 77 / .35);
+  color: white;
+}
+
+@utility bubble {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 30% 28%,
+    rgb(255 255 255 / .95) 0 8%, rgb(255 255 255 / .35) 22%,
+    rgb(124 207 240 / .18) 55%, rgb(46 196 182 / .28) 100%);
+  border: 1px solid rgb(255 255 255 / .7);
+  box-shadow: inset -6px -10px 18px rgb(46 196 182 / .25), 0 8px 24px rgb(20 67 47 / .08);
+  pointer-events: none;
+}
+
+@utility sky {
+  background: linear-gradient(180deg, #DDF3FB 0%, #EAF8F0 55%, #F6F8F1 100%);
+}
+
+@layer base {
+  html {
+    background: var(--color-crema);
+    color: var(--color-bosque-texto);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px; /* el header es sticky */
+  }
+  h1, h2, h3 { font-family: var(--font-display); color: var(--color-bosque); letter-spacing: -0.01em; }
+  a { color: var(--color-bosque); }
+  a:hover { color: var(--color-hoja-700); }
+  :focus-visible { outline: 3px solid var(--color-aqua); outline-offset: 3px; border-radius: 6px; }
+}
+
+/* Tokens del resaltador de src/lib/highlight.ts */
+@layer components {
+  .tok-keyword { color: var(--color-code-keyword); }
+  .tok-string { color: var(--color-hoja-700); }
+  .tok-comment { color: var(--color-musgo); font-style: italic; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

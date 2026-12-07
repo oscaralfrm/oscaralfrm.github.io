@@ -1,0 +1,80 @@
+---
+import Badge from '../ui/Badge.astro';
+import Bubbles from '../ui/Bubbles.astro';
+import Button from '../ui/Button.astro';
+import Chip from '../ui/Chip.astro';
+import GrassWave from '../ui/GrassWave.astro';
+import NotebookWindow from './NotebookWindow.astro';
+import { getTranslations, type Lang } from '../../i18n/utils';
+import { sections, site } from '../../data/site';
+
+type Props = { lang?: Lang };
+
+const { lang = 'es' } = Astro.props;
+const t = getTranslations(lang);
+
+const bubbles = [
+  { size: 140, right: '9%', top: '60px', class: 'hidden md:block' },
+  { size: 64, right: '24%', top: '210px', class: 'hidden md:block' },
+  { size: 36, right: '6%', top: '300px', class: 'hidden md:block' },
+  { size: 90, left: '4%', top: '380px', class: 'hidden md:block' },
+  { size: 84, right: '-14px', top: '20px', class: 'md:hidden' },
+  { size: 34, right: '70px', top: '120px', class: 'md:hidden' },
+];
+
+const code = `
+import pandas as pd
+df = pd.read_csv("datos.csv")
+df.groupby("anio")["valor"].sum().plot()
+`;
+---
+
+<section
+  id={sections.home}
+  aria-labelledby="hero-title"
+  class="sky relative overflow-hidden px-5 pb-[90px] pt-10 md:px-6 md:pb-[140px] md:pt-24"
+>
+  <Bubbles items={bubbles} />
+  <GrassWave height={80} class="md:hidden" />
+  <GrassWave class="hidden md:block" />
+
+  <div class="relative mx-auto flex max-w-[1200px] flex-wrap items-center gap-12">
+    <div class="flex min-w-0 flex-[999_1_560px] flex-col gap-[18px] md:gap-6">
+      <Badge variant="glass" dot class="self-start">
+        <span class="md:hidden">{t.hero.statusShort}</span>
+        <span class="hidden md:inline">{t.hero.status}</span>
+      </Badge>
+
+      <h1
+        id="hero-title"
+        class="m-0 text-[38px] leading-[1.06] font-extrabold tracking-[-0.02em] md:text-[clamp(40px,5.4vw,72px)] md:leading-[1.04]"
+      >
+        {t.hero.titleStart} <span class="text-hoja-600">{t.hero.titleAccent}</span>.
+      </h1>
+
+      <p class="m-0 max-w-[600px] text-base leading-relaxed text-bosque-texto md:text-[19px]">{t.hero.lead}</p>
+
+      <div class="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3">
+        <Button href={`#${sections.projects}`}>{t.hero.ctaProjects}</Button>
+        <Button href={site.cv} variant="glass" download>{t.hero.ctaCv}</Button>
+      </div>
+
+      <ul aria-label={t.hero.stackLabel} class="m-0 mt-2 flex list-none flex-wrap gap-2 p-0">
+        {site.stack.map((tech) => <li><Chip>{tech}</Chip></li>)}
+      </ul>
+    </div>
+
+    <NotebookWindow filename="analisis.ipynb" code={code} class="hidden min-w-0 flex-[1_1_380px] md:block">
+      <svg role="img" aria-label={t.notebook.chartLabel} viewBox="0 0 360 150" class="block h-auto w-full">
+        <line x1="0" y1="130" x2="360" y2="130" stroke="#CFE3D2"></line>
+        <line x1="0" y1="90" x2="360" y2="90" stroke="#E4EFE5"></line>
+        <line x1="0" y1="50" x2="360" y2="50" stroke="#E4EFE5"></line>
+        <path d="M0 118 L40 110 L80 112 L120 96 L160 98 L200 78 L240 70 L280 58 L320 44 L360 30 L360 130 L0 130 Z" fill="#A8E063" opacity=".35"></path>
+        <path d="M0 118 L40 110 L80 112 L120 96 L160 98 L200 78 L240 70 L280 58 L320 44 L360 30" fill="none" stroke="#3FA34D" stroke-width="3" stroke-linejoin="round"></path>
+        <path d="M0 124 L40 122 L80 116 L120 117 L160 108 L200 104 L240 100 L280 92 L320 90 L360 82" fill="none" stroke="#2EC4B6" stroke-width="2.5" stroke-dasharray="6 5"></path>
+        <circle cx="360" cy="30" r="5" fill="#FFFFFF" stroke="#3FA34D" stroke-width="3"></circle>
+      </svg>
+      <p class="m-0 mt-1.5 text-[11px] font-medium text-musgo">{t.notebook.caption}</p>
+    </NotebookWindow>
+  </div>
+</section>
