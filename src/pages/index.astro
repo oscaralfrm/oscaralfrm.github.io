@@ -1,9 +1,12 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/home/Hero.astro';
+import Home from '../components/home/Home.astro';
+import { toProjectCards } from '../lib/projects';
+
+const projects = toProjectCards(await getCollection('projects'), 'es');
 ---
 
 <BaseLayout>
-  <Hero />
-  <!-- Fase 2: Proyectos, Marco de trabajo, Sobre mí y Contacto -->
+  <Home lang="es" projects={projects} />
 </BaseLayout>

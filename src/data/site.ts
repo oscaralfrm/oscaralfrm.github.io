@@ -5,6 +5,7 @@ export const site = {
   name: 'Oscar Romero',
   handle: '@oscaralfrm',
   url: 'https://oscaralfrm.github.io',
+  email: 'oscaralfrm1996@gmail.com',
   github: 'https://github.com/oscaralfrm',
   linkedin: 'https://www.linkedin.com/in/oscaralfrm',
   kaggle: 'https://www.kaggle.com/oscaralfrm',

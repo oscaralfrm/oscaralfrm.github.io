@@ -1,0 +1,38 @@
+---
+title: "Oil and gas in Argentina"
+question: "Can we anticipate a well's production profile from public data?"
+summary: "Machine learning models of oil, gas and water production per well, built on official data from Argentina's Secretariat of Energy."
+area: "ml"
+domain: "Energy"
+status: "academic"
+stack: ["Python", "pandas", "scikit-learn"]
+cover: "line"
+order: 2
+year: 2026
+---
+
+## 1. Question
+
+Knowing in advance how a well will behave helps with planning: whether it will mostly produce oil, gas or water, and how intensely. The question is whether that can be anticipated using public data alone.
+
+## 2. Data
+
+Official per-well production data from **Argentina's Secretariat of Energy**: **80,730 records** and **38 features**, covering each well's oil, gas and water output.
+
+## 3. Exploration: building the target
+
+The data has no "well type" label, so I built one. I grouped the wells with **unsupervised clustering** based on their production profile, and each group became a class to predict.
+
+## 4. Modeling
+
+A classification model learns to assign each well to its group. It reached a **macro F1 score of 0.939**. I use macro F1 because it weighs every class equally, even when some groups have far fewer wells than others.
+
+To measure how much the model depends on a well's history, I also evaluated it in a **"Cold Start"** scenario with no lag features. That is the situation of a new well, which has no history yet.
+
+## 5. Communication
+
+<Callout title="Limitations">
+The target comes from clustering: the model learns to reproduce those groups, not a classification defined by industry specialists. The groups are useful to describe production profiles, but they should be validated with domain knowledge before they drive decisions.
+</Callout>
+
+The project is published on Kaggle and GitHub.

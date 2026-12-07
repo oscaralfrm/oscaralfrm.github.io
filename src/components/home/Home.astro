@@ -1,0 +1,20 @@
+---
+import About from './About.astro';
+import ContactCTA from './ContactCTA.astro';
+import Framework from './Framework.astro';
+import Hero from './Hero.astro';
+import ProjectsSection from './ProjectsSection.astro';
+import type { Lang } from '../../i18n/utils';
+import type { ProjectCardData } from '../../lib/projects';
+
+/** Las 5 secciones de la Home, en el orden del diseño. Las páginas /, /en/ solo le pasan datos. */
+type Props = { lang: Lang; projects: ProjectCardData[] };
+
+const { lang, projects } = Astro.props;
+---
+
+<Hero lang={lang} />
+<ProjectsSection lang={lang} projects={projects} />
+<Framework lang={lang} />
+<About lang={lang} />
+<ContactCTA lang={lang} />

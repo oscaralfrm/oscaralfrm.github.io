@@ -1,0 +1,33 @@
+import { describe, expect, it } from 'vitest';
+import { axeViolations, renderAstro } from '../../../tests/helpers/render-astro';
+import { threeCards } from '../../../tests/fixtures/projects';
+import Home from './Home.astro';
+
+describe('<Home />', () => {
+  it('tiene las 5 secciones del diseño, en orden', async () => {
+    const { root } = await renderAstro(Home, { props: { lang: 'es', projects: threeCards() } });
+    const ids = [...root.querySelectorAll(':scope > section')].map((s) => s.id);
+    expect(ids).toEqual(['inicio', 'proyectos', 'marco', 'sobre-mi', 'contacto']);
+  });
+
+  it('pasa los proyectos a la grilla', async () => {
+    const { root } = await renderAstro(Home, { props: { lang: 'es', projects: threeCards() } });
+    expect(root.querySelectorAll('#projects-grid > li')).toHaveLength(3);
+  });
+
+  it('respeta el idioma en todas las secciones', async () => {
+    const { root } = await renderAstro(Home, { props: { lang: 'en', projects: threeCards() } });
+    const h2s = [...root.querySelectorAll('h2')].map((h) => h.textContent);
+    expect(h2s).toEqual([
+      'Questions worth answering',
+      'Every step has a reason',
+      'Software and data, with a purpose',
+      'Shall we do something good with data?',
+    ]);
+  });
+
+  it('no tiene violaciones de accesibilidad', async () => {
+    const { html } = await renderAstro(Home, { props: { lang: 'es', projects: threeCards() } });
+    expect(await axeViolations(html)).toEqual([]);
+  });
+});

@@ -1,0 +1,41 @@
+---
+import Badge from '../ui/Badge.astro';
+import GlassCard from '../ui/GlassCard.astro';
+import MiniPreview from '../charts/MiniPreview.astro';
+import { getTranslations, type Lang } from '../../i18n/utils';
+import { areaTone, statusTone, type ProjectCardData } from '../../lib/projects';
+
+type Props = { project: ProjectCardData; lang?: Lang };
+
+const { project, lang = 'es' } = Astro.props;
+const t = getTranslations(lang);
+const titleId = `project-${project.slug}-title`;
+---
+
+<GlassCard as="article" hover class="flex h-full flex-col overflow-hidden" aria-labelledby={titleId}>
+  <MiniPreview kind={project.cover} />
+  <div class="flex flex-1 flex-col gap-3 px-6 pb-[26px] pt-[22px]">
+    <div class="flex flex-wrap gap-2">
+      <Badge tone={areaTone[project.area]}>{t.projects.areas[project.area]} · {project.domain}</Badge>
+      <Badge tone={statusTone[project.status]}>{t.projects.statuses[project.status]}</Badge>
+    </div>
+    <h3 id={titleId} class="m-0 text-xl font-bold md:text-[22px]">{project.title}</h3>
+    <p class="m-0 text-[15px] leading-relaxed text-bosque-texto">{project.summary}</p>
+    <p class="m-0 font-mono text-xs font-medium text-musgo">
+      <span class="sr-only">{t.projects.stack}: </span>{project.stack.join(' · ')}
+    </p>
+    <div class="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-2 text-sm font-semibold">
+      <a href={project.href} class="inline-flex min-h-11 items-center text-hoja-700 underline-offset-4 hover:underline">
+        {t.projects.viewCase}<span class="sr-only">: {project.title}</span>&nbsp;<span aria-hidden="true">→</span>
+      </a>
+      {
+        project.repo && (
+          <a href={project.repo} rel="noopener" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
+            {t.projects.repo}
+            <span class="sr-only">: {project.title}</span>
+          </a>
+        )
+      }
+    </div>
+  </div>
+</GlassCard>

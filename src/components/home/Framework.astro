@@ -1,0 +1,44 @@
+---
+import GlassCard from '../ui/GlassCard.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { getTranslations, type Lang } from '../../i18n/utils';
+import { sections } from '../../data/site';
+
+/** "Marco de trabajo": los 5 pasos que siguen todos los proyectos. */
+type Props = { lang?: Lang };
+
+const { lang = 'es' } = Astro.props;
+const t = getTranslations(lang);
+---
+
+<section
+  id={sections.framework}
+  aria-labelledby="framework-title"
+  class="bg-[linear-gradient(180deg,#EAF6EE_0%,#E3F4F7_100%)] px-5 py-12 md:px-6 md:py-[88px]"
+>
+  <div class="mx-auto flex max-w-[1200px] flex-col gap-8">
+    <SectionHeading
+      id="framework-title"
+      eyebrow={t.framework.eyebrow}
+      title={t.framework.title}
+      description={t.framework.description}
+    />
+    <!-- role="list": Safari quita la semántica de lista cuando hay list-style: none -->
+    <ol role="list" class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4 p-0">
+      {
+        t.framework.steps.map((step, i) => (
+          <GlassCard as="li" class="flex flex-col gap-2.5 rounded-[20px]! p-[22px]">
+            <span
+              aria-hidden="true"
+              class="gloss flex size-10 items-center justify-center rounded-full font-display text-base font-bold"
+            >
+              {i + 1}
+            </span>
+            <h3 class="m-0 text-lg font-bold">{step.title}</h3>
+            <p class="m-0 text-sm leading-normal text-bosque-texto">{step.text}</p>
+          </GlassCard>
+        ))
+      }
+    </ol>
+  </div>
+</section>

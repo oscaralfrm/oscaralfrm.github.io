@@ -1,0 +1,18 @@
+---
+import { getCollection, render } from 'astro:content';
+import ProjectLayout from '../../../layouts/ProjectLayout.astro';
+import Callout from '../../../components/content/Callout.astro';
+import { splitProjectId } from '../../../lib/projects';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('projects', (e) => splitProjectId(e.id).lang === 'en');
+  return entries.map((entry) => ({ params: { slug: splitProjectId(entry.id).slug }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<ProjectLayout project={entry.data} lang="en">
+  <Content components={{ Callout }} />
+</ProjectLayout>

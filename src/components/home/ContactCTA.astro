@@ -1,0 +1,43 @@
+---
+import { Mail } from '@lucide/astro';
+import Bubbles from '../ui/Bubbles.astro';
+import Button from '../ui/Button.astro';
+import { getTranslations, type Lang } from '../../i18n/utils';
+import { sections, site } from '../../data/site';
+
+/** Cierre de la Home: fondo bosque → teal, email como acción principal (lima) y perfiles. */
+type Props = { lang?: Lang };
+
+const { lang = 'es' } = Astro.props;
+const t = getTranslations(lang);
+
+const profiles = [
+  { href: site.linkedin, label: 'LinkedIn' },
+  { href: site.github, label: 'GitHub' },
+  { href: site.kaggle, label: 'Kaggle' },
+];
+---
+
+<section id={sections.contact} aria-labelledby="contact-title" class="px-5 pb-4 md:px-6">
+  <div
+    class="relative mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-8 overflow-hidden rounded-[32px] bg-[linear-gradient(135deg,#14432F_0%,#1F5E43_55%,#23786A_100%)] px-6 py-12 text-white md:px-12 md:py-16"
+  >
+    <Bubbles
+      items={[
+        { size: 180, right: '-40px', top: '-60px', opacity: 0.5 },
+        { size: 60, right: '200px', bottom: '24px', opacity: 0.45, class: 'hidden md:block' },
+      ]}
+    />
+    <div class="relative flex max-w-[620px] flex-col gap-3">
+      <h2 id="contact-title" class="m-0 text-[28px] font-extrabold text-white! md:text-[40px]">{t.contact.title}</h2>
+      <p class="m-0 text-[17px] leading-relaxed text-[#D6EEDD]">{t.contact.body}</p>
+    </div>
+    <div class="relative flex w-full flex-wrap gap-3 md:w-auto">
+      <Button href={`mailto:${site.email}`} variant="lime" class="w-full break-all sm:w-auto">
+        <Mail aria-hidden="true" size={18} />
+        <span><span class="sr-only">{t.contact.emailLabel} </span>{site.email}</span>
+      </Button>
+      {profiles.map((p) => <Button href={p.href} variant="ghost-light" rel="me noopener">{p.label}</Button>)}
+    </div>
+  </div>
+</section>

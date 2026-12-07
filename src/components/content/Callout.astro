@@ -1,0 +1,28 @@
+---
+import { Info, Hourglass } from '@lucide/astro';
+
+/**
+ * Nota destacada dentro del contenido de un proyecto (MDX).
+ * - info: aclaraciones, limitaciones.
+ * - progress: secciones que todavía están en curso.
+ */
+type Props = { tone?: 'info' | 'progress'; title?: string };
+
+const { tone = 'info', title } = Astro.props;
+const Icon = tone === 'progress' ? Hourglass : Info;
+---
+
+<aside
+  role="note"
+  data-tone={tone}
+  class:list={[
+    'not-prose my-6 flex gap-3 rounded-2xl border px-5 py-4 text-[15px] leading-relaxed',
+    tone === 'progress' ? 'border-[#F2DE8C] bg-[#FFF9E0] text-[#4D3C00]' : 'border-[#CFE3D2] bg-white text-bosque-texto',
+  ]}
+>
+  <Icon aria-hidden="true" size={20} class="mt-0.5 shrink-0" />
+  <div>
+    {title && <p class="m-0 font-semibold text-bosque">{title}</p>}
+    <div class="[&>p]:m-0"><slot /></div>
+  </div>
+</aside>

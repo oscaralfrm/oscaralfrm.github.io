@@ -30,8 +30,13 @@ describe('diccionarios', () => {
     expect(flatten(dict).filter(([, v]) => typeof v !== 'string' || v.trim() === '')).toEqual([]);
   });
 
-  it('en está traducido (no copia los textos de es)', () => {
-    const same = flatten(en).filter(([k, v]) => flatten(es).find(([k2]) => k2 === k)?.[1] === v);
+  // Términos que se escriben igual en ambos idiomas.
+  const shared = new Set(['Machine Learning', 'NLP', 'Notebook', 'Data & Analytics', 'Frontend']);
+
+  it('en está traducido (no copia los textos de es, salvo términos compartidos)', () => {
+    const same = flatten(en).filter(
+      ([k, v]) => !shared.has(v as string) && flatten(es).find(([k2]) => k2 === k)?.[1] === v,
+    );
     expect(same).toEqual([]);
   });
 });

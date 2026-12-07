@@ -15,6 +15,10 @@ describe('site', () => {
     }
   });
 
+  it('el email tiene formato válido', () => {
+    expect(site.email).toMatch(/^[^@\s]+@[^@\s]+\.[a-z]+$/);
+  });
+
   it('las anclas de sección son únicas y válidas como id', () => {
     const ids = Object.values(sections);
     expect(new Set(ids).size).toBe(ids.length);

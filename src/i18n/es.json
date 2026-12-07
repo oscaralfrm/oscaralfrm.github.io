@@ -37,5 +37,79 @@
   },
   "footer": {
     "builtWith": "Hecho con Astro + React · GitHub Pages"
+  },
+  "projects": {
+    "eyebrow": "01 · Proyectos",
+    "title": "Preguntas que valen la pena",
+    "description": "Cada proyecto empieza con una pregunta y termina con algo que se pueda decidir.",
+    "filterLabel": "Filtrar proyectos por área",
+    "filterAll": "Todos",
+    "countOne": "Se muestra 1 proyecto",
+    "countMany": "Se muestran {n} proyectos",
+    "viewCase": "Ver caso",
+    "repo": "Repositorio",
+    "notebook": "Notebook",
+    "demo": "Demo en vivo",
+    "areas": {
+      "analysis": "Análisis",
+      "ml": "Machine Learning",
+      "nlp": "NLP",
+      "viz": "Visualización"
+    },
+    "statuses": {
+      "in-progress": "En progreso",
+      "academic": "Proyecto académico",
+      "done": "Terminado"
+    },
+    "back": "Volver a proyectos",
+    "question": "La pregunta",
+    "stack": "Stack",
+    "links": "Enlaces del proyecto",
+    "year": "Año"
+  },
+  "framework": {
+    "eyebrow": "02 · Marco de trabajo",
+    "title": "Cada etapa tiene un porqué",
+    "description": "El mismo proceso en todos los proyectos, para que cualquiera pueda seguir el razonamiento de punta a punta.",
+    "steps": [
+      {
+        "title": "Pregunta",
+        "text": "Qué decisión mejora si la respondemos, y para quién."
+      },
+      {
+        "title": "Datos",
+        "text": "Origen, calidad y limpieza, documentados."
+      },
+      {
+        "title": "Exploración",
+        "text": "Patrones, hipótesis y lo que los datos no dicen."
+      },
+      {
+        "title": "Modelado",
+        "text": "Modelos justificados y evaluados contra una línea base."
+      },
+      {
+        "title": "Comunicación",
+        "text": "Hallazgos claros, visuales y accionables."
+      }
+    ]
+  },
+  "about": {
+    "eyebrow": "03 · Sobre mí",
+    "title": "Software y datos, con propósito",
+    "body": "Estoy en el último año de Ingeniería en Sistemas de Información en la UTN Facultad Regional Córdoba. Vengo del desarrollo frontend: hice una pasantía en CIDS / intive / Bancor con React y TypeScript. Hoy me enfoco en análisis de datos, machine learning y métodos de decisión multicriterio. Me interesan los proyectos donde los datos ayudan a organizaciones y personas a decidir mejor.",
+    "focusLabel": "Áreas de interés",
+    "focus": [
+      "Data & Analytics",
+      "Machine Learning",
+      "Frontend",
+      "Decisión multicriterio"
+    ],
+    "photoAlt": "Oscar Romero"
+  },
+  "contact": {
+    "title": "¿Hacemos algo bueno con datos?",
+    "body": "Estoy buscando pasantías y primeras experiencias en datos. Escribime y lo charlamos.",
+    "emailLabel": "Escribir a"
   }
 }

@@ -37,5 +37,79 @@
   },
   "footer": {
     "builtWith": "Built with Astro + React · GitHub Pages"
+  },
+  "projects": {
+    "eyebrow": "01 · Projects",
+    "title": "Questions worth answering",
+    "description": "Every project starts with a question and ends with something a person can decide on.",
+    "filterLabel": "Filter projects by area",
+    "filterAll": "All",
+    "countOne": "Showing 1 project",
+    "countMany": "Showing {n} projects",
+    "viewCase": "Read the case",
+    "repo": "Repository",
+    "notebook": "Notebook",
+    "demo": "Live demo",
+    "areas": {
+      "analysis": "Analysis",
+      "ml": "Machine Learning",
+      "nlp": "NLP",
+      "viz": "Visualization"
+    },
+    "statuses": {
+      "in-progress": "In progress",
+      "academic": "Academic project",
+      "done": "Completed"
+    },
+    "back": "Back to projects",
+    "question": "The question",
+    "stack": "Tech stack",
+    "links": "Project links",
+    "year": "Year"
+  },
+  "framework": {
+    "eyebrow": "02 · How I work",
+    "title": "Every step has a reason",
+    "description": "The same process in every project, so anyone can follow the reasoning from start to finish.",
+    "steps": [
+      {
+        "title": "Question",
+        "text": "Which decision gets better if we answer it, and for whom."
+      },
+      {
+        "title": "Data",
+        "text": "Source, quality and cleaning, all documented."
+      },
+      {
+        "title": "Exploration",
+        "text": "Patterns, hypotheses and what the data does not say."
+      },
+      {
+        "title": "Modeling",
+        "text": "Justified models, evaluated against a baseline."
+      },
+      {
+        "title": "Communication",
+        "text": "Clear, visual and actionable findings."
+      }
+    ]
+  },
+  "about": {
+    "eyebrow": "03 · About me",
+    "title": "Software and data, with a purpose",
+    "body": "I am a final-year Information Systems Engineering student at UTN Facultad Regional Córdoba. I come from frontend development: I interned at CIDS / intive / Bancor working with React and TypeScript. Today I focus on data analysis, machine learning and multi-criteria decision methods. I am drawn to projects where data helps organizations and people make better decisions.",
+    "focusLabel": "Areas of interest",
+    "focus": [
+      "Data & Analytics",
+      "Machine Learning",
+      "Frontend",
+      "Multi-criteria decisions"
+    ],
+    "photoAlt": "Portrait of Oscar Romero"
+  },
+  "contact": {
+    "title": "Shall we do something good with data?",
+    "body": "I am looking for internships and first roles in data. Write to me and let's talk.",
+    "emailLabel": "Email"
   }
 }

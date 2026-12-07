@@ -1,0 +1,38 @@
+---
+title: "Petróleo y gas en Argentina"
+question: "¿Se puede anticipar el perfil productivo de un pozo a partir de datos públicos?"
+summary: "Modelado de la producción de petróleo, gas y agua por pozo con datos oficiales de la Secretaría de Energía, con Machine Learning."
+area: "ml"
+domain: "Energía"
+status: "academic"
+stack: ["Python", "pandas", "scikit-learn"]
+cover: "line"
+order: 2
+year: 2026
+---
+
+## 1. Pregunta
+
+Saber de antemano cómo se va a comportar un pozo ayuda a planificar: si va a producir sobre todo petróleo, gas o agua, y con qué intensidad. La pregunta es si esa información se puede anticipar solo con datos públicos.
+
+## 2. Datos
+
+Datos oficiales de producción por pozo de la **Secretaría de Energía de la Nación**: **80.730 registros** y **38 variables**, con la producción de petróleo, gas y agua de cada pozo.
+
+## 3. Exploración: construir la variable objetivo
+
+Los datos no traen una etiqueta de "tipo de pozo", así que la construí. Agrupé los pozos con **clustering no supervisado** según su perfil de producción, y cada grupo pasó a ser una clase a predecir.
+
+## 4. Modelado
+
+Un modelo de clasificación aprende a asignar cada pozo a su grupo. Alcanzó un **F1 macro de 0,939**. Uso el F1 macro porque pesa igual a todas las clases, aunque algunos grupos tengan muchos menos pozos que otros.
+
+Para medir cuánto depende el modelo del historial del pozo, lo evalué también en un escenario **"Cold Start"**, sin variables de rezago (*lags*). Es la situación de un pozo nuevo, del que todavía no hay historia.
+
+## 5. Comunicación
+
+<Callout title="Limitaciones">
+La clase objetivo surge del clustering: el modelo aprende a reproducir esos grupos, no una clasificación definida por especialistas del sector. Los grupos sirven para describir perfiles de producción, pero conviene validarlos con conocimiento del dominio antes de usarlos para decidir.
+</Callout>
+
+El proyecto está publicado en Kaggle y en GitHub.

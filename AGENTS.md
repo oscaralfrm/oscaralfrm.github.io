@@ -30,4 +30,13 @@ Cada componente, layout, página o utilidad lleva su test. Sin test no se mergea
 - Páginas: los tests van en `tests/pages/` y nunca en `src/pages/`, porque Astro convierte en ruta todo lo que está en `src/pages`.
 - Todo test de componente termina con `expect(await axeViolations(html)).toEqual([])`.
 - Colores nuevos: van en `src/design/tokens.ts` y en `@theme` de `global.css`. `tokens.test.ts` verifica que estén sincronizados y que cumplan contraste AA.
-- Antes de hacer push: `npm run verify` (astro check, tests y build).
+- Datos de prueba compartidos: . Las páginas que leen la colección se testean mockeando  (ver ).
+-  corre sobre el build (): enlaces internos, anclas, H1 y versión en el otro idioma de cada página.
+- Antes de hacer push:  (astro check, tests, build y test:dist).
+
+## Proyectos (contenido)
+
+- Un MDX por idioma, con el mismo slug:  y .
+- El esquema está en .  y  son claves neutras (, ) y sus etiquetas salen del i18n.
+- El cuerpo sigue el marco de trabajo:  a . Las notas van con ; si está en curso, .
+- No se inventan métricas: cada número tiene que venir del CV, del notebook o de la fuente del dataset.

@@ -9,6 +9,8 @@ export default getViteConfig({
     include: ['src/**/*.test.{ts,tsx}', 'tests/**/*.test.{ts,tsx}'],
     setupFiles: ['./tests/setup.ts'],
     environment: 'node',
+    // El primer render de cada archivo levanta el Container API de Astro: con muchos archivos en paralelo tarda más de 5s.
+    testTimeout: 15_000,
     coverage: {
       provider: 'v8',
       include: ['src/**/*.{ts,tsx,astro}'],
