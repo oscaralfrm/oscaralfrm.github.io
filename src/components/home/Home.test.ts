@@ -21,7 +21,7 @@ describe('<Home />', () => {
     expect(h2s).toEqual([
       'Questions worth answering',
       'Every step has a reason',
-      'Software and data, with a purpose',
+      'Data, with a purpose',
       'Shall we do something good with data?',
     ]);
   });

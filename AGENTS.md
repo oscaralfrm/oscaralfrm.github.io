@@ -41,5 +41,5 @@ Cada componente, layout, página o utilidad lleva su test. Sin test no se mergea
 - El cuerpo sigue el marco de trabajo: `## 1. …` a `## 5. …`. Las notas van con `<Callout>`; si está en curso, `<Callout tone="progress">`.
 - Gráficos: `<BarChart>` y `<DotPlot>` (de `src/components/charts`) se importan en el propio MDX, siempre con `client:visible`. Sus datos viven en `src/data/charts/<slug>.ts`, copiados de las salidas del notebook y con su test de consistencia. Cada gráfico lleva título con la conclusión, resumen, fuente y tabla de datos.
 - Colores de gráficos: `chartSeries` y `chartInk` en `tokens.ts`. Una paleta nueva se valida antes con el script del skill dataviz.
-- Proyecto en equipo: `teamSize` en el frontmatter, y se aclara en el texto que el trabajo fue grupal.
+- Proyecto en equipo: `teamSize` en el frontmatter es opcional (muestra "Equipo N personas"). Oscar decide si se menciona; en Petróleo y gas no se menciona (el detalle está en el repo).
 - No se inventan métricas: cada número tiene que venir del CV, del notebook o de la fuente del dataset.

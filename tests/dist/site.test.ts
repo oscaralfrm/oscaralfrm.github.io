@@ -41,7 +41,7 @@ describe('sitio construido', () => {
     expect(routes).toContain('/en/');
     const es = routes.filter((r) => r.startsWith('/proyectos/'));
     const en = routes.filter((r) => r.startsWith('/en/proyectos/')).map((r) => r.replace(/^\/en/, ''));
-    expect(es.length).toBeGreaterThanOrEqual(2);
+    expect(es.length).toBeGreaterThanOrEqual(1);
     expect(en.sort()).toEqual(es.sort());
   });
 

@@ -26,7 +26,7 @@
     "statusShort": "Abierto a pasantías · Remoto",
     "titleStart": "Datos para decisiones que dejan",
     "titleAccent": "algo mejor",
-    "lead": "Soy Oscar, estudiante de último año de Ingeniería en Sistemas de Información en la UTN FRC. Analizo datos, construyo modelos y desarrollo software para que la información llegue clara a quien tiene que decidir.",
+    "lead": "Soy Oscar, Ingeniero en Sistemas de Información (UTN FRC). Analizo datos y construyo modelos para que la información llegue clara a quien tiene que decidir.",
     "ctaProjects": "Ver proyectos",
     "ctaCv": "Descargar CV",
     "stackLabel": "Stack principal"
@@ -98,13 +98,12 @@
   },
   "about": {
     "eyebrow": "03 · Sobre mí",
-    "title": "Software y datos, con propósito",
-    "body": "Estoy en el último año de Ingeniería en Sistemas de Información en la UTN Facultad Regional Córdoba. Vengo del desarrollo frontend: hice una pasantía en CIDS / intive / Bancor con React y TypeScript. Hoy me enfoco en análisis de datos, machine learning y métodos de decisión multicriterio. Me interesan los proyectos donde los datos ayudan a organizaciones y personas a decidir mejor.",
+    "title": "Datos, con propósito",
+    "body": "Soy Ingeniero en Sistemas de Información, egresado de la UTN Facultad Regional Córdoba. Me enfoco en análisis de datos, machine learning y métodos de decisión multicriterio. Me interesan los proyectos donde los datos ayudan a organizaciones y personas a decidir mejor.",
     "focusLabel": "Áreas de interés",
     "focus": [
       "Data & Analytics",
       "Machine Learning",
-      "Frontend",
       "Decisión multicriterio"
     ],
     "photoAlt": "Oscar Romero"

@@ -24,8 +24,9 @@ const files = Object.fromEntries(
 const all = langs.flatMap((lang) => files[lang].map((file) => ({ lang, file, ...read(lang, file) })));
 
 describe('contenido de proyectos', () => {
-  it('hay al menos 2 proyectos (criterio del MVP)', () => {
-    expect(files.es.length).toBeGreaterThanOrEqual(2);
+  // Olist y ONU se sacaron en diciembre de 2026: por ahora hay un solo caso y vendrán otros.
+  it('hay al menos un proyecto publicado', () => {
+    expect(files.es.length).toBeGreaterThanOrEqual(1);
   });
 
   it('cada proyecto existe en ambos idiomas con el mismo slug', () => {

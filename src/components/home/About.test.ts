@@ -10,15 +10,22 @@ describe('<About />', () => {
     const { root } = await render();
     const section = root.querySelector('section#sobre-mi')!;
     expect(section).toHaveAttribute('aria-labelledby', 'about-title');
-    expect(section.querySelector('h2#about-title')).toHaveTextContent('Software y datos, con propósito');
+    expect(section.querySelector('h2#about-title')).toHaveTextContent('Datos, con propósito');
     expect(section).toHaveTextContent('03 · Sobre mí');
   });
 
   it('cuenta la historia con datos del CV', async () => {
     const { root } = await render();
     const text = root.querySelector('p')!.textContent!;
-    expect(text).toContain('último año de Ingeniería en Sistemas de Información');
-    expect(text).toContain('CIDS / intive / Bancor');
+    expect(text).toContain('Ingeniero en Sistemas de Información');
+  });
+
+  it('el portafolio es solo de datos: sin pasantía, frontend ni stack de desarrollo', async () => {
+    for (const lang of ['es', 'en']) {
+      const { root } = await render({ lang });
+      const text = root.querySelector('section')!.textContent!;
+      expect(text).not.toMatch(/intive|Bancor|CIDS|front-?end|React|TypeScript|último año|final-year/i);
+    }
   });
 
   it('lista las áreas de interés en una lista etiquetada', async () => {
@@ -27,7 +34,6 @@ describe('<About />', () => {
     expect([...list.querySelectorAll('li')].map((li) => li.textContent)).toEqual([
       'Data & Analytics',
       'Machine Learning',
-      'Frontend',
       'Decisión multicriterio',
     ]);
   });
@@ -50,7 +56,7 @@ describe('<About />', () => {
 
   it('en inglés traduce todo', async () => {
     const { root } = await render({ lang: 'en' });
-    expect(root.querySelector('h2')).toHaveTextContent('Software and data, with a purpose');
+    expect(root.querySelector('h2')).toHaveTextContent('Data, with a purpose');
     expect(root.querySelector('ul')).toHaveAttribute('aria-label', 'Areas of interest');
   });
 

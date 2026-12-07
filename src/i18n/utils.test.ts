@@ -31,7 +31,7 @@ describe('diccionarios', () => {
   });
 
   // Términos que se escriben igual en ambos idiomas.
-  const shared = new Set(['Machine Learning', 'NLP', 'Notebook', 'Data & Analytics', 'Frontend']);
+  const shared = new Set(['Machine Learning', 'NLP', 'Notebook', 'Data & Analytics']);
 
   it('en está traducido (no copia los textos de es, salvo términos compartidos)', () => {
     const same = flatten(en).filter(

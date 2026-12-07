@@ -26,7 +26,7 @@
     "statusShort": "Open to internships · Remote",
     "titleStart": "Data for decisions that make",
     "titleAccent": "things better",
-    "lead": "I'm Oscar, a final-year Information Systems Engineering student at UTN FRC. I analyze data, build models and develop software so that information reaches decision-makers clearly.",
+    "lead": "I'm Oscar, an Information Systems Engineer (UTN FRC). I analyze data and build models so that information reaches decision-makers clearly.",
     "ctaProjects": "See projects",
     "ctaCv": "Download résumé",
     "stackLabel": "Main stack"
@@ -98,13 +98,12 @@
   },
   "about": {
     "eyebrow": "03 · About me",
-    "title": "Software and data, with a purpose",
-    "body": "I am a final-year Information Systems Engineering student at UTN Facultad Regional Córdoba. I come from frontend development: I interned at CIDS / intive / Bancor working with React and TypeScript. Today I focus on data analysis, machine learning and multi-criteria decision methods. I am drawn to projects where data helps organizations and people make better decisions.",
+    "title": "Data, with a purpose",
+    "body": "I am an Information Systems Engineer, graduated from UTN Facultad Regional Córdoba. I focus on data analysis, machine learning and multi-criteria decision methods. I am drawn to projects where data helps organizations and people make better decisions.",
     "focusLabel": "Areas of interest",
     "focus": [
       "Data & Analytics",
       "Machine Learning",
-      "Frontend",
       "Multi-criteria decisions"
     ],
     "photoAlt": "Portrait of Oscar Romero"
