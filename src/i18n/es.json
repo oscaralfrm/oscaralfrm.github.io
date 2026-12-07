@@ -67,12 +67,13 @@
     "links": "Enlaces del proyecto",
     "year": "Año",
     "team": "Equipo",
-    "teamSize": "{n} personas"
+    "teamSize": "{n} personas",
+    "context": "Contexto"
   },
   "framework": {
     "eyebrow": "02 · Marco de trabajo",
     "title": "Cada etapa tiene un porqué",
-    "description": "Todos los proyectos siguen las 6 fases del análisis de datos de Google, para que cualquiera pueda seguir el razonamiento de punta a punta.",
+    "description": "Las 6 fases del análisis de datos, para que cualquiera pueda seguir el razonamiento de punta a punta.",
     "steps": [
       {
         "title": "Preguntar",

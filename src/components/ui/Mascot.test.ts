@@ -13,8 +13,8 @@ describe('<Mascot />', () => {
     expect(el.dataset.mascot).toBe('analyst3');
   });
 
-  it('tiene las tres poses: analyst1, analyst2 y analyst3', async () => {
-    for (const pose of ['analyst1', 'analyst2', 'analyst3']) {
+  it('tiene las poses analyst2 y analyst3', async () => {
+    for (const pose of ['analyst2', 'analyst3']) {
       const { el } = await img({ pose });
       expect(el.dataset.mascot).toBe(pose);
     }

@@ -15,6 +15,7 @@ const data = (over: Partial<ProjectData> = {}): ProjectData => ({
   title: 'T',
   question: 'Q',
   summary: 'S',
+  context: 'C',
   area: 'analysis',
   domain: 'D',
   status: 'in-progress',

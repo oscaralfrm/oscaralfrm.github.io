@@ -1,17 +1,16 @@
 ---
 import { Image } from 'astro:assets';
-import analyst1 from '../../assets/mascot/analyst1.png';
 import analyst2 from '../../assets/mascot/analyst2.png';
 import analyst3 from '../../assets/mascot/analyst3.png';
 
 /**
  * La mascota del portafolio (zorro astronauta), optimizada con <Image /> (WebP + srcset).
- * Poses: analyst1 (con jetpack, junto a la cabecera de cada caso), analyst2 (con la laptop,
- * arriba del contenido del caso) y analyst3 (volando en horizontal, en el footer).
+ * Poses: analyst2 (con la laptop, arriba del contenido de cada caso) y analyst3 (volando en
+ * horizontal, en el footer).
  * Para sumar otra: agregar el PNG en src/assets/mascot/ y sumarlo a `poses`.
  * `alt=""` la marca como decorativa.
  */
-export const poses = { analyst1, analyst2, analyst3 } as const;
+export const poses = { analyst2, analyst3 } as const;
 export type Pose = keyof typeof poses;
 
 type Props = {

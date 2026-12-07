@@ -67,12 +67,13 @@
     "links": "Project links",
     "year": "Year",
     "team": "Team",
-    "teamSize": "{n} people"
+    "teamSize": "{n} people",
+    "context": "Context"
   },
   "framework": {
     "eyebrow": "02 · How I work",
     "title": "Every step has a reason",
-    "description": "Every project follows Google's 6 phases of data analysis, so anyone can follow the reasoning from start to finish.",
+    "description": "The 6 phases of data analysis, so anyone can follow the reasoning from start to finish.",
     "steps": [
       {
         "title": "Ask",

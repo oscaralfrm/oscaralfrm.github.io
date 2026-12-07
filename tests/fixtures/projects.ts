@@ -5,6 +5,7 @@ export const projectData = (over: Partial<ProjectData> = {}): ProjectData => ({
   title: 'Olist: qué hace feliz a un cliente',
   question: '¿Qué factores explican la satisfacción?',
   summary: 'Entregas, reseñas y categorías.',
+  context: 'Un marketplace quiere entender qué hace que un cliente vuelva.',
   area: 'analysis',
   domain: 'E-commerce',
   status: 'in-progress',

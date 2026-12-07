@@ -77,24 +77,31 @@ describe('<ProjectLayout />', () => {
 
   it('el contenido va dentro del contenedor de prosa', async () => {
     const { document } = await render();
-    expect(document.querySelector('.prose-aero h2')).toHaveTextContent('1. Preguntar');
+    expect(document.querySelector('.prose-aero > h2')).toHaveTextContent('1. Preguntar');
   });
 
-  it('analyst1 acompaña la cabecera (solo en pantallas anchas) y es decorativo', async () => {
+  it('la cabecera no lleva mascota', async () => {
     const { document } = await render();
-    const slot = document.querySelector('header [data-case-mascot="header"]')!;
-    expect(slot).toHaveClass('hidden', 'lg:block');
-    const img = slot.querySelector('img[data-mascot="analyst1"]')!;
-    expect(img).toHaveAttribute('alt', '');
+    expect(document.querySelector('header img[data-mascot]')).toBeNull();
   });
 
-  it('analyst2 va arriba del contenido, antes de "1. Preguntar"', async () => {
-    const { document } = await render();
-    const prose = document.querySelector('.prose-aero')!;
-    const first = prose.firstElementChild!;
-    expect(first).toHaveAttribute('data-case-mascot', 'content');
-    expect(first.querySelector('img[data-mascot="analyst2"]')).toHaveAttribute('alt', '');
-    expect(first.nextElementSibling).toHaveTextContent('1. Preguntar');
+  it('antes de "1. Preguntar": analyst2 y, debajo, la tarjeta de contexto', async () => {
+    const { document } = await render({ context: 'Contexto de prueba del problema.' });
+    const intro = document.querySelector('.prose-aero')!.firstElementChild!;
+    expect(intro).toHaveAttribute('data-case-intro');
+    const [mascot, card] = [...intro.children];
+    expect(mascot).toHaveAttribute('data-mascot', 'analyst2');
+    expect(mascot).toHaveAttribute('alt', '');
+    expect(card).toHaveAttribute('data-context');
+    expect(card).toHaveAttribute('aria-labelledby', 'project-context-title');
+    expect(card.querySelector('h2')).toHaveTextContent('Contexto');
+    expect(card).toHaveTextContent('Contexto de prueba del problema.');
+    expect(intro.nextElementSibling).toHaveTextContent('1. Preguntar');
+  });
+
+  it('en inglés la tarjeta se titula "Context"', async () => {
+    const { document } = await render({}, 'en');
+    expect(document.querySelector('[data-context] h2')).toHaveTextContent('Context');
   });
 
   it.each(['es', 'en'] as const)('no tiene violaciones de accesibilidad (%s)', async (lang) => {

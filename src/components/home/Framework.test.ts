@@ -12,7 +12,7 @@ describe('<Framework />', () => {
     expect(section.querySelector('h2#framework-title')).toHaveTextContent('Cada etapa tiene un porqué');
   });
 
-  it('lista las 6 fases de Google en orden, en una lista ordenada', async () => {
+  it('lista las 6 fases del análisis de datos en orden, en una lista ordenada', async () => {
     const { root } = await render();
     const steps = [...root.querySelectorAll('ol > li h3')].map((h) => h.textContent);
     expect(steps).toEqual(['Preguntar', 'Preparar', 'Procesar', 'Analizar', 'Compartir', 'Actuar']);

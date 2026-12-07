@@ -20,6 +20,8 @@ export const projectSchema = z.object({
   /** La pregunta que responde el proyecto. */
   question: z.string().min(1),
   summary: z.string().min(1),
+  /** Contexto del problema, en 2 o 3 oraciones: va en una tarjeta antes de "1. Preguntar". */
+  context: z.string().min(1),
   area: z.enum(areas),
   /** Dominio libre y traducido: "E-commerce", "Energía"… */
   domain: z.string().min(1),
