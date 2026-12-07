@@ -98,3 +98,8 @@
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Al imprimir, lo que todavía no apareció por scroll (src/lib/reveal.ts) tiene que verse igual. */
+@media print {
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+}

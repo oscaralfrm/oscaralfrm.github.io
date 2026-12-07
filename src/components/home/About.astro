@@ -17,7 +17,7 @@ const t = getTranslations(lang);
 
 <section id={sections.about} aria-labelledby="about-title" class="px-5 py-12 md:px-6 md:py-24">
   <div class="mx-auto flex max-w-[1200px] flex-wrap items-center gap-12">
-    <div class="flex min-w-0 flex-[1_1_280px] justify-center">
+    <div class="flex min-w-0 flex-[1_1_280px] justify-center" data-reveal>
       <div
         class="relative flex size-[200px] items-center justify-center overflow-hidden rounded-full border-[6px] border-white bg-[radial-gradient(circle_at_35%_30%,#FFFFFF_0%,#DDF3FB_40%,#BFE9C6_100%)] shadow-[0_16px_48px_rgb(20_67_47/.15)] md:size-[260px]"
         data-photo
@@ -34,7 +34,7 @@ const t = getTranslations(lang);
       </div>
     </div>
 
-    <div class="flex min-w-0 flex-[999_1_520px] flex-col gap-4">
+    <div class="flex min-w-0 flex-[999_1_520px] flex-col gap-4" data-reveal data-reveal-delay="0.08">
       <SectionHeading id="about-title" eyebrow={t.about.eyebrow} title={t.about.title} />
       <p class="m-0 text-[17px] leading-[1.7] text-bosque-texto">{t.about.body}</p>
       <ul aria-label={t.about.focusLabel} role="list" class="m-0 flex list-none flex-wrap gap-2.5 p-0">

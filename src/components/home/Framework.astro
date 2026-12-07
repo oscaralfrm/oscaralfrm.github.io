@@ -17,17 +17,19 @@ const t = getTranslations(lang);
   class="bg-[linear-gradient(180deg,#EAF6EE_0%,#E3F4F7_100%)] px-5 py-12 md:px-6 md:py-[88px]"
 >
   <div class="mx-auto flex max-w-[1200px] flex-col gap-8">
-    <SectionHeading
-      id="framework-title"
-      eyebrow={t.framework.eyebrow}
-      title={t.framework.title}
-      description={t.framework.description}
-    />
+    <div data-reveal>
+      <SectionHeading
+        id="framework-title"
+        eyebrow={t.framework.eyebrow}
+        title={t.framework.title}
+        description={t.framework.description}
+      />
+    </div>
     <!-- role="list": Safari quita la semántica de lista cuando hay list-style: none -->
     <ol role="list" class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4 p-0">
       {
         t.framework.steps.map((step, i) => (
-          <GlassCard as="li" class="flex flex-col gap-2.5 rounded-[20px]! p-[22px]">
+          <GlassCard as="li" class="flex flex-col gap-2.5 rounded-[20px]! p-[22px]" data-reveal data-reveal-delay={i * 0.06}>
             <span
               aria-hidden="true"
               class="gloss flex size-10 items-center justify-center rounded-full font-display text-base font-bold"

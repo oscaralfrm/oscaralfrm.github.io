@@ -26,6 +26,14 @@ describe('<Home />', () => {
     ]);
   });
 
+  it('marca para la aparición al scroll todo menos el hero, que ya está a la vista', async () => {
+    const { root } = await renderAstro(Home, { props: { lang: 'es', projects: threeCards() } });
+    expect(root.querySelector('#inicio [data-reveal]')).toBeNull();
+    for (const id of ['proyectos', 'marco', 'sobre-mi', 'contacto']) {
+      expect(root.querySelector(`#${id} [data-reveal]`)).not.toBeNull();
+    }
+  });
+
   it('no tiene violaciones de accesibilidad', async () => {
     const { html } = await renderAstro(Home, { props: { lang: 'es', projects: threeCards() } });
     expect(await axeViolations(html)).toEqual([]);

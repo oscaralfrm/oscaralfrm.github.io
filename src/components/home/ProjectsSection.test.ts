@@ -26,6 +26,13 @@ describe('<ProjectsSection />', () => {
     ]);
   });
 
+  it('las tarjetas aparecen escalonadas por columna (de a tres)', async () => {
+    const six = [...threeCards(), ...threeCards()].map((p, i) => ({ ...p, slug: `${p.slug}-${i}` }));
+    const { root } = await render(six);
+    const delays = [...root.querySelectorAll('#projects-grid > li')].map((li) => li.getAttribute('data-reveal-delay'));
+    expect(delays).toEqual(['0', '0.08', '0.16', '0', '0.08', '0.16']);
+  });
+
   it('incluye el filtro como isla con una opción por área presente', async () => {
     const { root } = await render();
     const island = root.querySelector('astro-island')!;

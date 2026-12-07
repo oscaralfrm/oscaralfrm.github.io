@@ -83,6 +83,11 @@ describe('<BaseLayout />', () => {
     expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute('href', 'https://oscaralfrm.github.io/en/');
   });
 
+  it('carga el script de aparición al scroll (Motion)', async () => {
+    const { html } = await renderAstro(BaseLayout, { request: request(), slots: { default: '<h1>Hola</h1>' } });
+    expect(html).toMatch(/<script[^>]*type="module"/);
+  });
+
   it('no tiene violaciones de accesibilidad', async () => {
     const { html } = await renderAstro(BaseLayout, { request: request(), slots: { default: '<h1>Hola</h1>' } });
     expect(await axeViolations(html)).toEqual([]);

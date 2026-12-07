@@ -66,5 +66,10 @@ const xDefault = alternates.find((a) => a.lang === defaultLang)!.href;
       <slot />
     </main>
     <Footer lang={lang} />
+    <script>
+      // Aparición suave al hacer scroll (Motion). Sin JS o con movimiento reducido no oculta nada.
+      import { initReveal } from "../lib/reveal";
+      initReveal();
+    </script>
   </body>
 </html>
