@@ -33,8 +33,7 @@
     "stackLabel": "Stack principal"
   },
   "notebook": {
-    "chartLabel": "Gráfico de líneas ilustrativo: una serie sube de forma sostenida y otra, punteada, la acompaña más abajo",
-    "caption": "Vista previa ilustrativa"
+    "chartLabel": "Gráfico de líneas ilustrativo: una serie sube de forma sostenida y otra, punteada, la acompaña más abajo"
   },
   "footer": {
     "builtWith": "Hecho con Astro + React · GitHub Pages"

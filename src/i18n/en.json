@@ -33,8 +33,7 @@
     "stackLabel": "Main stack"
   },
   "notebook": {
-    "chartLabel": "Illustrative line chart: one series rises steadily while a dashed one follows below",
-    "caption": "Illustrative preview"
+    "chartLabel": "Illustrative line chart: one series rises steadily while a dashed one follows below"
   },
   "footer": {
     "builtWith": "Built with Astro + React · GitHub Pages"

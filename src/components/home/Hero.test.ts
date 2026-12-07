@@ -87,6 +87,11 @@ describe('<Hero />', () => {
     expect(root.querySelector('[data-notebook] svg')?.getAttribute('aria-label')).toMatch(/Illustrative line chart/);
   });
 
+  it('la ventana del notebook no lleva la leyenda "Vista previa ilustrativa"', async () => {
+    const { root } = await render();
+    expect(root.querySelector('[data-notebook]')).not.toHaveTextContent(/Vista previa ilustrativa/);
+  });
+
   it.each(['es', 'en'] as const)('no tiene violaciones de accesibilidad (%s)', async (lang) => {
     const { html } = await render(lang);
     expect(await axeViolations(html)).toEqual([]);
