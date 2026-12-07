@@ -43,6 +43,14 @@ describe('<ProjectCard />', () => {
     expect(link).toHaveClass('min-h-11');
   });
 
+  it('"Ver caso" es un botón verde (principal) y sin flecha', async () => {
+    const { root } = await render();
+    const link = root.querySelector('a[href="/proyectos/olist/"]')!;
+    expect(link).toHaveAttribute('data-variant', 'primary');
+    expect(link).toHaveClass('gloss', 'rounded-full');
+    expect(link.textContent).not.toContain('→');
+  });
+
   it('el enlace al repositorio aparece solo si hay repo', async () => {
     const without = await render();
     expect([...without.root.querySelectorAll('a')].some((a) => a.textContent?.includes('Repositorio'))).toBe(false);
@@ -51,6 +59,9 @@ describe('<ProjectCard />', () => {
     const repo = withRepo.root.querySelector('a[href="https://github.com/example/olist"]')!;
     expect(repo).toHaveTextContent('Repositorio');
     expect(repo).toHaveAttribute('rel', 'noopener');
+    // Botón de otro color que el del caso.
+    expect(repo).toHaveAttribute('data-variant', 'lime');
+    expect(repo).toHaveClass('bg-lima', 'rounded-full');
   });
 
   it('en inglés traduce etiquetas', async () => {

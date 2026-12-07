@@ -1,5 +1,6 @@
 ---
 import Badge from '../ui/Badge.astro';
+import Button from '../ui/Button.astro';
 import GlassCard from '../ui/GlassCard.astro';
 import MiniPreview from '../charts/MiniPreview.astro';
 import { getTranslations, type Lang } from '../../i18n/utils';
@@ -24,16 +25,17 @@ const titleId = `project-${project.slug}-title`;
     <p class="m-0 font-mono text-xs font-medium text-musgo">
       <span class="sr-only">{t.projects.stack}: </span>{project.stack.join(' · ')}
     </p>
-    <div class="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-2 text-sm font-semibold">
-      <a href={project.href} class="inline-flex min-h-11 items-center text-hoja-700 underline-offset-4 hover:underline">
-        {t.projects.viewCase}<span class="sr-only">: {project.title}</span>&nbsp;<span aria-hidden="true">→</span>
-      </a>
+    <!-- Dos botones de color distinto: el caso (verde, acción principal) y el repositorio (lima). -->
+    <div class="mt-auto flex flex-wrap gap-3 pt-3">
+      <Button href={project.href} size="sm" data-action="case">
+        {t.projects.viewCase}<span class="sr-only">: {project.title}</span>
+      </Button>
       {
         project.repo && (
-          <a href={project.repo} rel="noopener" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
+          <Button href={project.repo} variant="lime" size="sm" rel="noopener" data-action="repo">
             {t.projects.repo}
             <span class="sr-only">: {project.title}</span>
-          </a>
+          </Button>
         )
       }
     </div>

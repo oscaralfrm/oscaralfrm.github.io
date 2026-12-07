@@ -4,7 +4,8 @@
     "description": "Portafolio de Oscar Romero: proyectos de análisis de datos, machine learning y visualización, contados como preguntas con impacto."
   },
   "a11y": {
-    "skipToContent": "Saltar al contenido"
+    "skipToContent": "Saltar al contenido",
+    "newTab": "(se abre en una pestaña nueva)"
   },
   "lang": {
     "switchName": "Español"
@@ -28,7 +29,7 @@
     "titleAccent": "algo mejor",
     "lead": "Soy Oscar, Ingeniero en Sistemas de Información (UTN FRC). Analizo datos y construyo modelos para que la información llegue clara a quien tiene que decidir.",
     "ctaProjects": "Ver proyectos",
-    "ctaCv": "Descargar CV",
+    "ctaCv": "Ver CV",
     "stackLabel": "Stack principal"
   },
   "notebook": {

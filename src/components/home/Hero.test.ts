@@ -31,14 +31,17 @@ describe('<Hero />', () => {
     expect(badge.querySelector('.md\\:inline')).toHaveTextContent('Córdoba / Remoto');
   });
 
-  it('tiene 2 CTAs: proyectos (gloss, principal) y CV (glass, descarga)', async () => {
+  it('tiene 2 CTAs: proyectos (gloss, principal) y CV (glass, abre el PDF en otra pestaña)', async () => {
     const { root } = await render();
     const projects = linkByText(root, 'Ver proyectos');
-    const cv = linkByText(root, 'Descargar CV');
+    const cv = linkByText(root, 'Ver CV');
     expect(projects).toHaveAttribute('href', '#proyectos');
     expect(projects).toHaveClass('gloss');
     expect(cv).toHaveAttribute('href', site.cv.es);
-    expect(cv).toHaveAttribute('download');
+    expect(cv).not.toHaveAttribute('download');
+    expect(cv).toHaveAttribute('target', '_blank');
+    expect(cv).toHaveAttribute('rel', 'noopener');
+    expect(cv).toHaveTextContent('(se abre en una pestaña nueva)');
     expect(cv).toHaveClass('glass');
     // Brillo solo en la acción principal (§4.4)
     expect(root.querySelectorAll('a.gloss')).toHaveLength(1);
@@ -76,11 +79,11 @@ describe('<Hero />', () => {
     expect(root.querySelectorAll('svg[aria-hidden="true"][preserveAspectRatio="none"]')).toHaveLength(2);
   });
 
-  it('en inglés traduce textos, el gráfico y descarga el CV en inglés', async () => {
+  it('en inglés traduce textos, el gráfico y abre el CV en inglés', async () => {
     const { root } = await render('en');
     expect(root.querySelector('h1')).toHaveTextContent('Data for decisions that make things better.');
     expect(root.querySelector('ul[aria-label="Main stack"]')).not.toBeNull();
-    expect(linkByText(root, 'Download résumé')).toHaveAttribute('href', site.cv.en);
+    expect(linkByText(root, 'View résumé')).toHaveAttribute('href', site.cv.en);
     expect(root.querySelector('[data-notebook] svg')?.getAttribute('aria-label')).toMatch(/Illustrative line chart/);
   });
 

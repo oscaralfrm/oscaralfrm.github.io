@@ -57,7 +57,9 @@ df.groupby("anio")["valor"].sum().plot()
 
       <div class="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3">
         <Button href={`#${sections.projects}`}>{t.hero.ctaProjects}</Button>
-        <Button href={site.cv[lang]} variant="glass" download>{t.hero.ctaCv}</Button>
+        <Button href={site.cv[lang]} variant="glass" target="_blank" rel="noopener">
+          {t.hero.ctaCv}<span class="sr-only"> {t.a11y.newTab}</span>
+        </Button>
       </div>
 
       <ul aria-label={t.hero.stackLabel} class="m-0 mt-2 flex list-none flex-wrap gap-2 p-0">

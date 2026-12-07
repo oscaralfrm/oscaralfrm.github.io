@@ -4,7 +4,8 @@
     "description": "Oscar Romero's portfolio: data analysis, machine learning and visualization projects, each framed as a question worth answering."
   },
   "a11y": {
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "newTab": "(opens in a new tab)"
   },
   "lang": {
     "switchName": "English"
@@ -28,7 +29,7 @@
     "titleAccent": "things better",
     "lead": "I'm Oscar, an Information Systems Engineer (UTN FRC). I analyze data and build models so that information reaches decision-makers clearly.",
     "ctaProjects": "See projects",
-    "ctaCv": "Download résumé",
+    "ctaCv": "View résumé",
     "stackLabel": "Main stack"
   },
   "notebook": {
