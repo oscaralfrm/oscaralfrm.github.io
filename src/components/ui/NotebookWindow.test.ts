@@ -44,8 +44,34 @@ describe('<NotebookWindow />', () => {
     expect(withSlot.root.querySelector('#preview')).toHaveTextContent('Gráfico');
   });
 
-  it('no tiene violaciones de accesibilidad', async () => {
-    const { html } = await renderAstro(NotebookWindow, { props });
-    expect(await axeViolations(html)).toEqual([]);
+  it('el código se muestra sin ligaduras (!= no se convierte en ≠)', async () => {
+    const { root } = await renderAstro(NotebookWindow, { props });
+    expect(root.querySelector('pre')).toHaveClass('[font-variant-ligatures:none]');
+  });
+
+  it('sin output no muestra bloque de salida', async () => {
+    const { root } = await renderAstro(NotebookWindow, { props });
+    expect(root.querySelector('[data-output]')).toBeNull();
+  });
+
+  it('con output muestra la salida de la celda, con su etiqueta (Salida por defecto)', async () => {
+    const { root } = await renderAstro(NotebookWindow, { props: { ...props, output: '\n(182524, 38)\n' } });
+    const out = root.querySelector('[data-output]')!;
+    expect(out).toHaveTextContent('Salida');
+    expect(out.querySelector('pre')!.textContent).toBe('(182524, 38)');
+
+    const en = await renderAstro(NotebookWindow, { props: { ...props, output: 'ok', outputLabel: 'Output' } });
+    expect(en.root.querySelector('[data-output]')).toHaveTextContent('Output');
+  });
+
+  it('la salida tampoco interpreta HTML', async () => {
+    const { root } = await renderAstro(NotebookWindow, { props: { ...props, output: '<img src=x>' } });
+    expect(root.querySelector('img')).toBeNull();
+  });
+
+  it('no tiene violaciones de accesibilidad (con y sin salida)', async () => {
+    expect(await axeViolations((await renderAstro(NotebookWindow, { props })).html)).toEqual([]);
+    const withOutput = await renderAstro(NotebookWindow, { props: { ...props, output: '(182524, 38)' } });
+    expect(await axeViolations(withOutput.html)).toEqual([]);
   });
 });

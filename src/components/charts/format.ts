@@ -1,17 +1,19 @@
 import type { Lang } from '../../i18n/utils';
 
-export type ValueFormat = 'percent' | 'decimal';
+export type ValueFormat = 'percent' | 'decimal' | 'integer';
 
 const locales: Record<Lang, string> = { es: 'es-AR', en: 'en-US' };
 
 /**
- * Formateador de valores según idioma: en español "67,9 %" y "0,939"; en inglés "67.9%" y "0.939".
+ * Formateador de valores según idioma: en español "67,9 %", "0,939" y "23.957"; en inglés "67.9%", "0.939" y "23,957".
  * Los porcentajes se reciben como fracción (0–1).
  */
 export function makeFormatter(format: ValueFormat, lang: Lang) {
-  const nf =
-    format === 'percent'
-      ? new Intl.NumberFormat(locales[lang], { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 })
-      : new Intl.NumberFormat(locales[lang], { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+  const options: Record<ValueFormat, Intl.NumberFormatOptions> = {
+    percent: { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 },
+    decimal: { minimumFractionDigits: 3, maximumFractionDigits: 3 },
+    integer: { maximumFractionDigits: 0, useGrouping: true },
+  };
+  const nf = new Intl.NumberFormat(locales[lang], options[format]);
   return (value: number) => nf.format(value);
 }

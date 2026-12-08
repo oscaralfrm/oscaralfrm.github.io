@@ -1,5 +1,6 @@
 ---
 import Mascot from '../ui/Mascot.astro';
+import SocialLinks from '../ui/SocialLinks.astro';
 import { getTranslations, type Lang } from '../../i18n/utils';
 import { site } from '../../data/site';
 
@@ -11,7 +12,7 @@ const year = new Date().getFullYear();
 ---
 
 <!--
-  Una sola fila debajo de la línea: créditos a la izquierda, el zorro en el centro y el stack a la derecha,
+  Una sola fila debajo de la línea: créditos a la izquierda, el zorro en el centro y los perfiles (íconos) a la derecha,
   todo centrado en vertical. El zorro escala con el viewport (clamp) para acompañar al texto sin dominarlo.
   Hasta 1024 px las tres piezas se apilan centradas, con el zorro arriba.
 -->
@@ -26,6 +27,6 @@ const year = new Date().getFullYear();
     <div class="order-1 lg:order-2" data-footer-art>
       <Mascot pose="analyst3" alt="" width={168} class="block w-[clamp(112px,12vw,168px)]" />
     </div>
-    <span class="order-3 text-center font-mono lg:justify-self-end lg:whitespace-nowrap lg:text-right">{t.footer.builtWith}</span>
+    <SocialLinks label={t.footer.profiles} class="order-3 lg:justify-self-end" />
   </div>
 </footer>

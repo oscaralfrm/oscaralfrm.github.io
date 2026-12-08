@@ -16,7 +16,9 @@ year: 2026
 
 import BarChart from '../../../components/charts/BarChart';
 import DotPlot from '../../../components/charts/DotPlot';
-import { profilesChart, techniquesChart, source } from '../../../data/charts/hidrocarburos';
+import NotebookWindow from '../../../components/ui/NotebookWindow.astro';
+import { monthlyRecordsChart, profilesChart, rawAuditChart, techniquesChart, source } from '../../../data/charts/hidrocarburos';
+import { dropAugust, dropObservations, physicalFilter, tefNormalization } from '../../../data/code/hidrocarburos';
 
 ## 1. Ask
 
@@ -24,13 +26,55 @@ Which patterns (geographic, resource type, operational and historical) are assoc
 
 ## 2. Prepare
 
-We used the open **oil and gas production per well (Chapter IV)** dataset published by Argentina's Secretariat of Energy. Each record is one well in one month, from January to July 2026. August was left out because it was incomplete.
+We used the open **oil and gas production per well (Chapter IV)** dataset published by Argentina's Secretariat of Energy. Each record is one well in one month, from January to August 2026.
 
-The raw dataset has **619,576 records × 38 columns**.
+The raw dataset has **619,576 records × 38 columns**. Before cleaning anything, we explored it (EDA) to see how far it could be trusted. Two problems showed up.
+
+<BarChart
+  client:visible
+  lang="en"
+  title="7 out of 10 records in the raw dataset had no production"
+  summary="Well-month records in the raw dataset (619,576, January to August 2026), by whether the well reported any oil, gas or water production that month."
+  data={rawAuditChart('en')}
+  format="percent"
+  labels={{ category: 'Records', value: 'Share', tableToggle: 'Show the data as a table' }}
+  source={{ label: 'Project notebook, part 2, section 6 (chart 6)', href: source.notebook }}
+/>
+
+Most of them are shut-in, abandoned or reserve wells that report zeros every month. Left in the dataset, they would have taught the model mostly to predict zeros.
+
+<BarChart
+  client:visible
+  lang="en"
+  title="August arrived with a third fewer records"
+  summary="Producing records per month in 2026, before dropping August."
+  data={monthlyRecordsChart('en')}
+  format="integer"
+  labels={{ category: 'Month', value: 'Records', tableToggle: 'Show the data as a table' }}
+  source={{ label: 'Project notebook, part 2, section 2.2', href: source.notebook }}
+/>
+
+From January to July there are about 24,000 records a month; August has 15,438. That isn't a drop in production: those are sworn statements the Secretariat hadn't consolidated yet. Over those seven months oil output stayed stable, between 3.9 and 4.5 million m³ a month.
 
 ## 3. Process
 
-Cleaning kept only records with physical activity, meaning some oil, gas or water production. We also fixed text-encoding problems and dropped the `observaciones` column, which was 94.63% null.
+These are the notebook cells that turn the raw dataset into the active one, with their actual output.
+
+**Producing wells only.** A record counts if the well produced oil, gas or water that month. We didn't filter by the well's administrative status: a "temporarily shut-in" well may have produced for part of the month.
+
+<NotebookWindow filename="2.1 · analisis_hidrocarburos_argentina.ipynb" code={physicalFilter.code} output={physicalFilter.output} outputLabel="Output" />
+
+**August out.** Since it was incomplete, the study period runs from January to July.
+
+<NotebookWindow filename="2.2 · analisis_hidrocarburos_argentina.ipynb" code={dropAugust.code} output={dropAugust.output} outputLabel="Output" />
+
+**Operating time, in days.** Some operators reported effective operating time (TEF) in hours instead of days: there were values up to 743.99, which is 31 days × 24 hours. We converted them to days and capped them at 31.
+
+<NotebookWindow filename="4.2 · analisis_hidrocarburos_argentina.ipynb" code={tefNormalization.code} output={tefNormalization.output} outputLabel="Output" />
+
+**Columns that add nothing.** We dropped constant, administrative or redundant columns, plus `observaciones`, which was 94.63% null and otherwise repeated other columns or said "no remarks". We also fixed text-encoding problems.
+
+<NotebookWindow filename="4.3 · analisis_hidrocarburos_argentina.ipynb" code={dropObservations.code} output={dropObservations.output} outputLabel="Output" />
 
 - Active dataset after cleaning: **167,086 records** (−72.9%).
 - Modeling universe: **128,785 records**. February to May (86,618) were used for training, and June and July (42,167) for testing.

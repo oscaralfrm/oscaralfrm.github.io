@@ -23,8 +23,8 @@
     "closeMenu": "Close menu"
   },
   "hero": {
-    "status": "Open to internships and entry-level roles · Córdoba / Remote",
-    "statusShort": "Open to internships · Remote",
+    "status": "Open to internships, part-time and full-time roles · Córdoba / Remote",
+    "statusShort": "Internships · Part-time · Full-time",
     "titleStart": "Data for decisions that make",
     "titleAccent": "things better",
     "lead": "I'm Oscar, an Information Systems Engineer (UTN FRC). I analyze data and build models so that information reaches decision-makers clearly.",
@@ -36,7 +36,7 @@
     "chartLabel": "Illustrative line chart: one series rises steadily while a dashed one follows below"
   },
   "footer": {
-    "builtWith": "Built with Astro + React · GitHub Pages"
+    "profiles": "Profiles"
   },
   "projects": {
     "eyebrow": "01 · Projects",
@@ -114,7 +114,7 @@
   },
   "contact": {
     "title": "Shall we do something good with data?",
-    "body": "I am looking for internships and first roles in data. Write to me and let's talk.",
+    "body": "I'm looking for internships and part-time or full-time roles in data, in Córdoba or remote. Write to me and let's talk.",
     "emailLabel": "Email"
   }
 }

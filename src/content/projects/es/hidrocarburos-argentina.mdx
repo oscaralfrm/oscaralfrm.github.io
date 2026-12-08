@@ -16,7 +16,9 @@ year: 2026
 
 import BarChart from '../../../components/charts/BarChart';
 import DotPlot from '../../../components/charts/DotPlot';
-import { profilesChart, techniquesChart, source } from '../../../data/charts/hidrocarburos';
+import NotebookWindow from '../../../components/ui/NotebookWindow.astro';
+import { monthlyRecordsChart, profilesChart, rawAuditChart, techniquesChart, source } from '../../../data/charts/hidrocarburos';
+import { dropAugust, dropObservations, physicalFilter, tefNormalization } from '../../../data/code/hidrocarburos';
 
 ## 1. Preguntar
 
@@ -24,13 +26,55 @@ import { profilesChart, techniquesChart, source } from '../../../data/charts/hid
 
 ## 2. Preparar
 
-Usamos los datos abiertos de **producción de petróleo y gas por pozo (Capítulo IV)** que publica la Secretaría de Energía. Cada registro corresponde a un pozo en un mes, de enero a julio de 2026. Agosto quedó afuera porque estaba incompleto.
+Usamos los datos abiertos de **producción de petróleo y gas por pozo (Capítulo IV)** que publica la Secretaría de Energía. Cada registro corresponde a un pozo en un mes, de enero a agosto de 2026.
 
-El dataset crudo tiene **619.576 registros × 38 columnas**.
+El dataset crudo tiene **619.576 registros × 38 columnas**. Antes de limpiar nada, lo exploramos (EDA) para saber qué tan confiable era. Aparecieron dos problemas.
+
+<BarChart
+  client:visible
+  lang="es"
+  title="7 de cada 10 registros del dataset crudo no tenían producción"
+  summary="Registros pozo-mes del dataset crudo (619.576, enero a agosto de 2026), según si el pozo declaró producción de petróleo, gas o agua en el mes."
+  data={rawAuditChart('es')}
+  format="percent"
+  labels={{ category: 'Registros', value: 'Proporción', tableToggle: 'Ver los datos en una tabla' }}
+  source={{ label: 'Notebook del proyecto, Entrega 2, sección 6 (gráfico 6)', href: source.notebook }}
+/>
+
+La mayoría son pozos cerrados, abandonados o en reserva, que declaran cero todos los meses. Si quedaban en el dataset, el modelo iba a aprender sobre todo a predecir ceros.
+
+<BarChart
+  client:visible
+  lang="es"
+  title="Agosto llegó con un tercio menos de registros"
+  summary="Registros con producción por mes de 2026, antes de recortar agosto."
+  data={monthlyRecordsChart('es')}
+  format="integer"
+  labels={{ category: 'Mes', value: 'Registros', tableToggle: 'Ver los datos en una tabla' }}
+  source={{ label: 'Notebook del proyecto, Entrega 2, sección 2.2', href: source.notebook }}
+/>
+
+De enero a julio hay unos 24.000 registros por mes; agosto tiene 15.438. No es una caída de la producción: son declaraciones juradas que la Secretaría todavía no había consolidado. En esos siete meses el petróleo se mantuvo estable, entre 3,9 y 4,5 millones de m³ por mes.
 
 ## 3. Procesar
 
-La limpieza dejó solo los registros con actividad física, es decir, con producción de petróleo, gas o agua. También corregimos problemas de codificación de texto y descartamos la columna `observaciones`, que tenía un 94,63 % de nulos.
+Estas son las celdas del notebook que convierten el dataset crudo en el dataset activo, con su salida real.
+
+**Solo pozos que produjeron.** Un registro cuenta si el pozo produjo petróleo, gas o agua ese mes. No filtramos por el estado administrativo del pozo: uno "parado transitoriamente" puede haber producido parte del mes.
+
+<NotebookWindow filename="2.1 · analisis_hidrocarburos_argentina.ipynb" code={physicalFilter.code} output={physicalFilter.output} />
+
+**Fuera agosto.** Como llegó incompleto, el período de estudio queda de enero a julio.
+
+<NotebookWindow filename="2.2 · analisis_hidrocarburos_argentina.ipynb" code={dropAugust.code} output={dropAugust.output} />
+
+**El tiempo efectivo, en días.** Algunas operadoras cargaron el tiempo efectivo de operación (TEF) en horas en lugar de días: había valores de hasta 743,99, que son 31 días × 24 horas. Los pasamos a días y los limitamos a 31.
+
+<NotebookWindow filename="4.2 · analisis_hidrocarburos_argentina.ipynb" code={tefNormalization.code} output={tefNormalization.output} />
+
+**Columnas que no aportan.** Descartamos columnas constantes, administrativas o redundantes, y `observaciones`, que tenía un 94,63 % de nulos y en el resto repetía otras columnas o decía "sin observaciones". También corregimos problemas de codificación de texto.
+
+<NotebookWindow filename="4.3 · analisis_hidrocarburos_argentina.ipynb" code={dropObservations.code} output={dropObservations.output} />
 
 - Dataset activo, después de la limpieza: **167.086 registros** (−72,9 %).
 - Universo de estudio del modelo: **128.785 registros**. Los meses de febrero a mayo (86.618) se usaron para entrenar y los de junio y julio (42.167) para evaluar.

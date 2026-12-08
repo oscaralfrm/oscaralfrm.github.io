@@ -23,8 +23,8 @@
     "closeMenu": "Cerrar menú"
   },
   "hero": {
-    "status": "Abierto a pasantías y primeros roles · Córdoba / Remoto",
-    "statusShort": "Abierto a pasantías · Remoto",
+    "status": "Abierto a pasantías y trabajos part-time o full-time · Córdoba / Remoto",
+    "statusShort": "Pasantías · Part-time · Full-time",
     "titleStart": "Datos para decisiones que dejan",
     "titleAccent": "algo mejor",
     "lead": "Soy Oscar, Ingeniero en Sistemas de Información (UTN FRC). Analizo datos y construyo modelos para que la información llegue clara a quien tiene que decidir.",
@@ -36,7 +36,7 @@
     "chartLabel": "Gráfico de líneas ilustrativo: una serie sube de forma sostenida y otra, punteada, la acompaña más abajo"
   },
   "footer": {
-    "builtWith": "Hecho con Astro + React · GitHub Pages"
+    "profiles": "Perfiles"
   },
   "projects": {
     "eyebrow": "01 · Proyectos",
@@ -114,7 +114,7 @@
   },
   "contact": {
     "title": "¿Hacemos algo bueno con datos?",
-    "body": "Estoy buscando pasantías y primeras experiencias en datos. Escribime y lo charlamos.",
+    "body": "Estoy buscando pasantías y trabajos part-time o full-time en datos, en Córdoba o remoto. Escribime y lo charlamos.",
     "emailLabel": "Escribir a"
   }
 }

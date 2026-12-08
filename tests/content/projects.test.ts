@@ -55,12 +55,22 @@ describe('contenido de proyectos', () => {
 
     it('solo usa componentes MDX disponibles en la página', () => {
       const used = new Set([...body.matchAll(/<([A-Z]\w*)/g)].map((m) => m[1]));
-      expect([...used].filter((c) => !['Callout', 'BarChart', 'DotPlot'].includes(c))).toEqual([]);
+      expect([...used].filter((c) => !['Callout', 'BarChart', 'DotPlot', 'NotebookWindow'].includes(c))).toEqual([]);
     });
 
-    it('los gráficos importan de src/components/charts y sus datos de src/data/charts', () => {
+    it('importa gráficos de src/components/charts, la ventana de notebook de ui y datos de src/data/(charts|code)', () => {
       const imports = [...body.matchAll(/^import .+ from ['"](.+)['"];?$/gm)].map((m) => m[1]);
-      imports.forEach((path) => expect(path).toMatch(/^\.\.\/\.\.\/\.\.\/(components\/charts|data\/charts)\//));
+      imports.forEach((path) =>
+        expect(path).toMatch(/^\.\.\/\.\.\/\.\.\/(components\/charts\/|components\/ui\/NotebookWindow\.astro$|data\/(charts|code)\/)/),
+      );
+    });
+
+    it('las celdas de notebook muestran código y salida reales (vienen de src/data/code)', () => {
+      const cells = [...body.matchAll(/<NotebookWindow\b[^>]*/g)].map((m) => m[0]);
+      cells.forEach((tag) => {
+        expect(tag).toMatch(/code=\{\w+\.code\}/);
+        expect(tag).toMatch(/output=\{\w+\.output\}/);
+      });
     });
 
     it('cada gráfico es una isla que se hidrata al hacerse visible', () => {

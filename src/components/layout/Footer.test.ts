@@ -19,21 +19,28 @@ describe('<Footer />', () => {
     expect(link).toHaveAttribute('href', 'https://github.com/oscaralfrm');
   });
 
-  it('muestra con qué está hecho el sitio, en el idioma pedido', async () => {
-    const es = await renderAstro(Footer);
-    expect(es.root.querySelector('footer')).toHaveTextContent('Hecho con Astro + React · GitHub Pages');
-    const en = await renderAstro(Footer, { props: { lang: 'en' } });
-    expect(en.root.querySelector('footer')).toHaveTextContent('Built with Astro + React · GitHub Pages');
+  it('ya no dice con qué está hecho el sitio', async () => {
+    const { root } = await renderAstro(Footer);
+    expect(root.querySelector('footer')).not.toHaveTextContent(/Astro|GitHub Pages/);
   });
 
-  it('debajo de la línea, una fila: créditos, mascota en el centro y stack', async () => {
+  it('enlaza los perfiles con íconos, con la lista etiquetada en el idioma pedido', async () => {
+    const es = await renderAstro(Footer);
+    const list = es.root.querySelector('[data-social]')!;
+    expect(list).toHaveAttribute('aria-label', 'Perfiles');
+    expect([...list.querySelectorAll('a')].map((a) => a.getAttribute('aria-label'))).toEqual(['LinkedIn', 'GitHub', 'Kaggle']);
+    const en = await renderAstro(Footer, { props: { lang: 'en' } });
+    expect(en.root.querySelector('[data-social]')).toHaveAttribute('aria-label', 'Profiles');
+  });
+
+  it('debajo de la línea, una fila: créditos, mascota en el centro y perfiles', async () => {
     const { root } = await renderAstro(Footer);
     const row = root.querySelector('footer > [data-footer-row]')!;
     expect(row).toHaveClass('border-t', 'items-center', 'lg:grid-cols-[1fr_auto_1fr]');
-    const [credits, art, stack] = [...row.children];
+    const [credits, art, social] = [...row.children];
     expect(credits).toHaveTextContent('©');
     expect(art).toHaveAttribute('data-footer-art');
-    expect(stack).toHaveTextContent('Astro');
+    expect(social).toHaveAttribute('data-social');
     // En escritorio la mascota queda en la columna central.
     expect(art).toHaveClass('lg:order-2');
   });

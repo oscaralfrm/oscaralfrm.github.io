@@ -18,4 +18,10 @@ describe('makeFormatter', () => {
     expect(makeFormatter('decimal', 'es')(0.939)).toBe('0,939');
     expect(makeFormatter('decimal', 'en')(0.92)).toBe('0.920');
   });
+
+  it('enteros con separador de miles según idioma', () => {
+    expect(makeFormatter('integer', 'es')(23957)).toBe('23.957');
+    expect(makeFormatter('integer', 'en')(23957)).toBe('23,957');
+    expect(makeFormatter('integer', 'es')(15438.4)).toBe('15.438');
+  });
 });

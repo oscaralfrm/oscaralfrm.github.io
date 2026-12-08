@@ -27,8 +27,8 @@ describe('<Hero />', () => {
   it('muestra el estado completo en escritorio y el corto en mobile', async () => {
     const { root } = await render();
     const badge = root.querySelector('.glass.rounded-full')!;
-    expect(badge.querySelector('.md\\:hidden')).toHaveTextContent('Abierto a pasantías · Remoto');
-    expect(badge.querySelector('.md\\:inline')).toHaveTextContent('Córdoba / Remoto');
+    expect(badge.querySelector('.md\\:hidden')).toHaveTextContent('Pasantías · Part-time · Full-time');
+    expect(badge.querySelector('.md\\:inline')).toHaveTextContent('Abierto a pasantías y trabajos part-time o full-time · Córdoba / Remoto');
   });
 
   it('tiene 2 CTAs: proyectos (gloss, principal) y CV (glass, abre el PDF en otra pestaña)', async () => {
