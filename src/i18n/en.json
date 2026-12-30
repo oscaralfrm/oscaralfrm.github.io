@@ -52,7 +52,7 @@
     "demo": "Live demo",
     "areas": {
       "analysis": "Analysis",
-      "ml": "Machine Learning",
+      "ml": "Data Science",
       "nlp": "NLP",
       "viz": "Visualization",
       "automation": "Automation"

@@ -9,7 +9,7 @@ import { z } from 'astro/zod';
  */
 export const areas = ['analysis', 'ml', 'nlp', 'viz', 'automation'] as const;
 export const statuses = ['in-progress', 'academic', 'done'] as const;
-export const covers = ['bars', 'line', 'bubbles'] as const;
+export const covers = ['bars', 'line', 'bubbles', 'wells', 'rain'] as const;
 
 export type Area = (typeof areas)[number];
 export type Status = (typeof statuses)[number];

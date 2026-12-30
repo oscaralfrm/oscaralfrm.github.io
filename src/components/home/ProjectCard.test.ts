@@ -24,7 +24,7 @@ describe('<ProjectCard />', () => {
   it('muestra área · dominio y estado como badges traducidos, con su tono', async () => {
     const { root } = await render({ area: 'ml', domain: 'Energía', status: 'academic' });
     const badges = root.querySelectorAll<HTMLElement>('[data-tone]');
-    expect(badges[0]).toHaveTextContent('Machine Learning · Energía');
+    expect(badges[0]).toHaveTextContent('Ciencia de Datos · Energía');
     expect(badges[0].dataset.tone).toBe('teal');
     expect(badges[1]).toHaveTextContent('Proyecto académico');
     expect(badges[1].dataset.tone).toBe('indigo');

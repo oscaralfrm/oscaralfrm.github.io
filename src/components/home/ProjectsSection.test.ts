@@ -38,7 +38,7 @@ describe('<ProjectsSection />', () => {
     const island = root.querySelector('astro-island')!;
     expect(island.getAttribute('client')).toBe('visible');
     const buttons = [...island.querySelectorAll('button')].map((b) => b.textContent);
-    expect(buttons).toEqual(['Todos', 'Análisis', 'Machine Learning', 'NLP']);
+    expect(buttons).toEqual(['Todos', 'Análisis', 'Ciencia de Datos', 'NLP']);
   });
 
   it('no muestra el filtro si todos los proyectos son de la misma área', async () => {
