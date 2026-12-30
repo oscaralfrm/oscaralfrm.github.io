@@ -45,6 +45,7 @@ export const areaTone: Record<Area, BadgeTone> = {
   ml: 'teal',
   nlp: 'blue',
   viz: 'yellow',
+  automation: 'blue',
 };
 
 export const statusTone: Record<Status, BadgeTone> = {

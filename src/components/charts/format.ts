@@ -1,6 +1,6 @@
 import type { Lang } from '../../i18n/utils';
 
-export type ValueFormat = 'percent' | 'decimal' | 'integer';
+export type ValueFormat = 'percent' | 'decimal' | 'decimal1' | 'integer';
 
 const locales: Record<Lang, string> = { es: 'es-AR', en: 'en-US' };
 
@@ -12,6 +12,7 @@ export function makeFormatter(format: ValueFormat, lang: Lang) {
   const options: Record<ValueFormat, Intl.NumberFormatOptions> = {
     percent: { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 },
     decimal: { minimumFractionDigits: 3, maximumFractionDigits: 3 },
+    decimal1: { minimumFractionDigits: 1, maximumFractionDigits: 1 },
     integer: { maximumFractionDigits: 0, useGrouping: true },
   };
   const nf = new Intl.NumberFormat(locales[lang], options[format]);

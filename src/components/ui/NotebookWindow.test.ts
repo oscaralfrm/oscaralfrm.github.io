@@ -49,6 +49,26 @@ describe('<NotebookWindow />', () => {
     expect(root.querySelector('pre')).toHaveClass('[font-variant-ligatures:none]');
   });
 
+  it('resalta SQL y JavaScript con lang (Python por defecto)', async () => {
+    const py = await renderAstro(NotebookWindow, { props });
+    expect(py.root.querySelector('code')).toHaveAttribute('data-lang', 'python');
+
+    const sql = await renderAstro(NotebookWindow, { props: { filename: 'q.sql', code: "SELECT 1 -- uno", lang: 'sql' } });
+    expect(sql.root.querySelector('.tok-keyword')).toHaveTextContent('SELECT');
+    expect(sql.root.querySelector('.tok-comment')).toHaveTextContent('-- uno');
+
+    const js = await renderAstro(NotebookWindow, { props: { filename: 'v.js', code: 'const a = 1;', lang: 'javascript' } });
+    expect(js.root.querySelector('.tok-keyword')).toHaveTextContent('const');
+  });
+
+  it('el código no corta líneas: se desplaza en horizontal y se puede enfocar con el teclado', async () => {
+    const { root } = await renderAstro(NotebookWindow, { props });
+    const pre = root.querySelector('pre')!;
+    expect(pre).toHaveClass('whitespace-pre', 'overflow-x-auto');
+    expect(pre).toHaveAttribute('tabindex', '0');
+    expect(pre).toHaveAttribute('aria-label', 'analisis.ipynb');
+  });
+
   it('sin output no muestra bloque de salida', async () => {
     const { root } = await renderAstro(NotebookWindow, { props });
     expect(root.querySelector('[data-output]')).toBeNull();

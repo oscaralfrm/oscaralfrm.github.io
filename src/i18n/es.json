@@ -54,7 +54,8 @@
       "analysis": "Análisis",
       "ml": "Machine Learning",
       "nlp": "NLP",
-      "viz": "Visualización"
+      "viz": "Visualización",
+      "automation": "Automatización"
     },
     "statuses": {
       "in-progress": "En progreso",

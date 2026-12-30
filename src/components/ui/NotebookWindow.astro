@@ -1,9 +1,9 @@
 ---
-import { highlightPython } from '../../lib/highlight';
+import { highlightCode, type CodeLang } from '../../lib/highlight';
 
 /**
  * Ventana de notebook de vidrio: barra con 3 puntos (sol, lima, aqua) + nombre de archivo,
- * bloque de código Python resaltado y, opcionalmente:
+ * bloque de código resaltado (Python, SQL o JavaScript) y, opcionalmente:
  * - `output`: la salida de la celda, como en Jupyter (texto plano, con su etiqueta "Salida"/"Output");
  * - el slot: una vista previa (gráfico), como en el hero.
  * Se usa en el hero y en los casos (fase Procesar), donde muestra celdas reales del notebook.
@@ -11,13 +11,15 @@ import { highlightPython } from '../../lib/highlight';
 type Props = {
   filename: string;
   code: string;
+  /** Lenguaje del código, para el resaltado. */
+  lang?: CodeLang;
   output?: string;
   /** Etiqueta del bloque de salida (traducida por quien la usa). */
   outputLabel?: string;
   class?: string;
 };
 
-const { filename, code, output, outputLabel = 'Salida', class: className } = Astro.props;
+const { filename, code, lang = 'python', output, outputLabel = 'Salida', class: className } = Astro.props;
 const dots = ['bg-sol', 'bg-lima', 'bg-aqua'];
 ---
 
@@ -26,8 +28,12 @@ const dots = ['bg-sol', 'bg-lima', 'bg-aqua'];
     {dots.map((c) => <span aria-hidden="true" class:list={['size-[11px] rounded-full', c]} />)}
     <span class="ml-2 min-w-0 truncate font-mono text-xs font-medium text-musgo">{filename}</span>
   </div>
+  <!-- Sin cortar líneas: la sangría del código se conserva y, si no entra, se desplaza en horizontal
+       (con foco de teclado, para poder desplazarlo sin mouse). -->
   <pre
-    class="m-0 overflow-x-auto px-5 pb-1.5 pt-[18px] font-mono text-[13px] leading-[1.7] whitespace-pre-wrap text-bosque [font-variant-ligatures:none]"><code set:html={highlightPython(code.trim())} /></pre>
+    tabindex="0"
+    aria-label={filename}
+    class="m-0 overflow-x-auto px-5 pb-1.5 pt-[18px] font-mono text-[13px] leading-[1.7] whitespace-pre text-bosque [font-variant-ligatures:none] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-hoja"><code set:html={highlightCode(code.trim(), lang)} data-lang={lang} /></pre>
   {
     output && (
       <div class="mx-3 mb-3 mt-2 rounded-[14px] bg-bosque/[.05] px-4 py-3" data-output>

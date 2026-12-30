@@ -1,0 +1,94 @@
+---
+title: "Rain alert for Córdoba"
+question: "How can you hear about heavy rain in time without having to remember to check the forecast?"
+summary: "An n8n pipeline that queries Open-Meteo every hour, validates the data, stores it in PostgreSQL and sends a Telegram alert if 15 mm or more is expected in the next 6 hours."
+context: "To hear about heavy rain in time, you have to remember to check the forecast. This project flips that around: the forecast is checked automatically every hour, and an alert goes out only when it crosses a threshold. Along the way, it builds a data history to review how well it worked."
+area: "automation"
+domain: "Weather"
+status: "done"
+stack: ["n8n", "PostgreSQL", "SQL", "JavaScript", "Docker Compose", "Google Sheets", "Telegram"]
+repo: "https://github.com/oscaralfrm/automatizacion-detector-lluvias"
+demo: "https://t.me/lluviacordobabot"
+cover: "bars"
+order: 3
+year: 2026
+---
+
+import BarChart from '../../../components/charts/BarChart';
+import NotebookWindow from '../../../components/ui/NotebookWindow.astro';
+import { query, readingsPerRun, rule, source, stormChart } from '../../../data/charts/alerta-lluvia-cordoba';
+import { evaluateRain, readingsTable, validation } from '../../../data/code/alerta-lluvia-cordoba';
+
+## 1. Ask
+
+Can a heavy-rain alert for Córdoba arrive on its own, without opening any app, and also leave a history to check whether it got things right? This is an automation practice project: a small end-to-end data *pipeline* with the same pieces as a large one (ingestion, validation, database, rules and alerts).
+
+<Callout title="Not an official system">
+The alerts are estimates based on weather models. For safety decisions, check the [National Weather Service alerts](https://www.smn.gob.ar/alertas).
+</Callout>
+
+## 2. Prepare
+
+The data comes from the [Open-Meteo](https://open-meteo.com/) API for one point in the city of Córdoba: precipitation, temperature, humidity and wind gusts, hour by hour.
+
+Every hour, at minute {query.minute}, the workflow requests the last {query.pastHours} hours and the next {query.forecastHours}: **{readingsPerRun} readings per run**. Requesting the past as well fills gaps: if the PC was off for less than a day, the next run recovers them. If the API doesn't respond, it tries up to {query.retries} times.
+
+The environment runs on Docker Compose: n8n, which orchestrates the workflow, and PostgreSQL 17, which stores the data. The readings table uses city and hour as its primary key, so the same hour is never stored twice.
+
+<NotebookWindow filename={readingsTable.file} lang={readingsTable.lang} code={readingsTable.code} />
+
+## 3. Process
+
+Before anything is stored, a JavaScript node checks that all four variables are present and that every value is possible (for example, humidity between 0 and 100%). **A single invalid value stops the whole load**: a failure alert is better than questionable data stored silently.
+
+<NotebookWindow filename={validation.file} lang={validation.lang} code={validation.code} />
+
+Valid readings are stored with an *upsert*: if a run repeats, it updates the hours already stored instead of duplicating them. PostgreSQL is the main source, and Google Sheets is a copy for viewing and sharing the data.
+
+![Main n8n workflow: query, validation, storage in PostgreSQL and a copy to Google Sheets, rain evaluation and, when needed, a Telegram alert and the alert record.](../../../assets/projects/alerta-lluvia-cordoba/flujo.png)
+
+## 4. Analyze
+
+A SQL query makes the call: it adds up the rain forecast for the next {rule.windowHours} hours and compares it with a **{rule.thresholdMm} mm** threshold. It also skips the alert if one was already sent in the last {rule.cooldownHours} hours, so notifications don't pile up.
+
+<NotebookWindow filename={evaluateRain.file} lang={evaluateRain.lang} code={evaluateRain.code} />
+
+The alert is recorded in the database **after** it is sent. If Telegram fails, nothing is recorded and the next run tries again.
+
+## 5. Share
+
+The alert arrives through a [Telegram bot](https://t.me/lluviacordobabot) with the forecast rain and the threshold. To test it end to end, the threshold was lowered to 0 mm to force a message:
+
+![Bot message in Telegram, in Spanish: "Heavy rain expected in Córdoba. Next 6 hours: 0 mm (threshold: 0 mm)", noting that it is a model estimate and does not replace the official alerts.](../../../assets/projects/alerta-lluvia-cordoba/telegram_alerta.png)
+
+A second workflow sends a Telegram message when the main one fails, with the workflow name, the node and the error. Without it, a failure would look just like a day without rain: silence. It was tested with an invalid latitude (999) in the API query, and the failure alert arrived.
+
+![Failure alert workflow in n8n: an error trigger connected to a Telegram message.](../../../assets/projects/alerta-lluvia-cordoba/aviso_fallas.png)
+
+## 6. Act
+
+On the night of December 29, 2026, a storm hit Córdoba and the system didn't send an alert. Reviewing the data showed the *pipeline* had worked fine: what failed was the forecast for that point.
+
+<BarChart
+  client:visible
+  lang="en"
+  title="On the night of the storm, the forecast was far below the threshold"
+  summary="Rain forecast for the 6 hours after 8:22 p.m. on 12/29/2026, against the alert threshold, in millimeters."
+  data={stormChart('en')}
+  format="decimal1"
+  labels={{ category: 'Measure', value: 'Millimeters', tableToggle: 'Show the data as a table' }}
+  source={{ label: 'Repository README, "Real case: the storm of 12/29/2026"', href: source.repo }}
+/>
+
+The forecast showed 0 mm between 7 and 9 p.m. **Lowering the threshold wouldn't have fixed it**: it needs other signals, more points across the city and measured rainfall. So the next steps are:
+
+- Add rain probability and weather code.
+- Query several points across the city.
+- Compare the forecast with rainfall measured by weather stations.
+- Allow choosing other locations.
+- Connect the data to Power BI for analysis.
+- Extend the project with a possible flood prediction model.
+
+<Callout title="Limitations">
+The values come from weather models, not rain gauges, and a single point is queried for the whole city. The 15 mm in 6 hours threshold is a starting point, not calibrated. It also runs on a personal PC: if it's off, there are no alerts.
+</Callout>

@@ -7,7 +7,7 @@ import { z } from 'astro/zod';
  * `area` y `status` son claves neutras: las etiquetas visibles salen del i18n
  * (projects.areas / projects.statuses), así un mismo valor sirve en ES y EN.
  */
-export const areas = ['analysis', 'ml', 'nlp', 'viz'] as const;
+export const areas = ['analysis', 'ml', 'nlp', 'viz', 'automation'] as const;
 export const statuses = ['in-progress', 'academic', 'done'] as const;
 export const covers = ['bars', 'line', 'bubbles'] as const;
 

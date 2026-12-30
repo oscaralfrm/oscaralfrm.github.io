@@ -40,7 +40,8 @@ Cada componente, layout, página o utilidad lleva su test. Sin test no se mergea
 - El esquema está en `src/content/schema.ts`. `area` y `status` son claves neutras (`ml`, `in-progress`) y sus etiquetas salen del i18n.
 - En el frontmatter, `context`: 2 o 3 oraciones sobre el problema; se muestra en una tarjeta debajo del zorro, antes de la fase 1.
 - El cuerpo sigue las 6 fases del análisis de datos (Google): `## 1. Preguntar`, `## 2. Preparar`, `## 3. Procesar`, `## 4. Analizar`, `## 5. Compartir`, `## 6. Actuar` (en inglés: Ask, Prepare, Process, Analyze, Share, Act). Las notas van con `<Callout>`; si está en curso, `<Callout tone="progress">`.
-- Celdas de notebook: `<NotebookWindow>` (de `src/components/ui`) con `code` y `output` copiados del notebook en `src/data/code/<slug>.ts`, con su test.
+- Código: `<NotebookWindow>` (de `src/components/ui`) con `code` (y `output` si la celda tiene salida) copiados del repo en `src/data/code/<slug>.ts`, con su test. `lang` resalta Python (por defecto), SQL o JavaScript.
+- Imágenes del caso: en `src/assets/projects/<slug>/`, con sintaxis Markdown y texto alternativo descriptivo.
 - Gráficos: `<BarChart>` y `<DotPlot>` (de `src/components/charts`) se importan en el propio MDX, siempre con `client:visible`. Sus datos viven en `src/data/charts/<slug>.ts`, copiados de las salidas del notebook y con su test de consistencia. Cada gráfico lleva título con la conclusión, resumen, fuente y tabla de datos.
 - Colores de gráficos: `chartSeries` y `chartInk` en `tokens.ts`. Una paleta nueva se valida antes con el script del skill dataviz.
 - Proyecto en equipo: `teamSize` en el frontmatter es opcional (muestra "Equipo N personas"). Oscar decide si se menciona; en Petróleo y gas no se menciona (el detalle está en el repo).

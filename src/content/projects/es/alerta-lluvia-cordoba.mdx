@@ -1,0 +1,94 @@
+---
+title: "Alerta de lluvia para Córdoba"
+question: "¿Cómo enterarse a tiempo de una lluvia fuerte sin tener que acordarse de mirar el pronóstico?"
+summary: "Pipeline en n8n que cada hora consulta Open-Meteo, valida los datos, los guarda en PostgreSQL y avisa por Telegram si se esperan 15 mm o más en las próximas 6 horas."
+context: "Para enterarse a tiempo de una lluvia fuerte hay que acordarse de mirar el pronóstico. Este proyecto invierte esa lógica: el pronóstico se revisa solo cada hora y el aviso llega únicamente cuando supera un umbral. De paso, queda un historial de datos para revisar qué tan bien funcionó."
+area: "automation"
+domain: "Clima"
+status: "done"
+stack: ["n8n", "PostgreSQL", "SQL", "JavaScript", "Docker Compose", "Google Sheets", "Telegram"]
+repo: "https://github.com/oscaralfrm/automatizacion-detector-lluvias"
+demo: "https://t.me/lluviacordobabot"
+cover: "bars"
+order: 3
+year: 2026
+---
+
+import BarChart from '../../../components/charts/BarChart';
+import NotebookWindow from '../../../components/ui/NotebookWindow.astro';
+import { query, readingsPerRun, rule, source, stormChart } from '../../../data/charts/alerta-lluvia-cordoba';
+import { evaluateRain, readingsTable, validation } from '../../../data/code/alerta-lluvia-cordoba';
+
+## 1. Preguntar
+
+¿Se puede tener un aviso de lluvia fuerte para Córdoba que llegue solo, sin abrir ninguna aplicación, y que además deje un historial para revisar si avisó bien? Es un proyecto de práctica de automatización: un *pipeline* de datos chico, de punta a punta, con las mismas piezas que uno grande (ingesta, validación, base de datos, reglas y alertas).
+
+<Callout title="No es un sistema oficial">
+Los avisos son una estimación a partir de modelos meteorológicos. Para decisiones de seguridad, hay que consultar las [alertas del Servicio Meteorológico Nacional](https://www.smn.gob.ar/alertas).
+</Callout>
+
+## 2. Preparar
+
+Los datos salen de la API de [Open-Meteo](https://open-meteo.com/) para un punto de la ciudad de Córdoba: precipitación, temperatura, humedad y ráfagas de viento, hora por hora.
+
+Cada hora, en el minuto {query.minute}, el flujo pide las últimas {query.pastHours} horas y las próximas {query.forecastHours}: **{readingsPerRun} lecturas por corrida**. Pedir también el pasado sirve para completar huecos: si la PC estuvo apagada menos de un día, la siguiente corrida los recupera. Si la API no responde, hace hasta {query.retries} intentos.
+
+El entorno se levanta con Docker Compose: n8n, que orquesta el flujo, y PostgreSQL 17, que guarda los datos. La tabla de lecturas usa la ciudad y la hora como clave primaria, así que una misma hora nunca queda repetida.
+
+<NotebookWindow filename={readingsTable.file} lang={readingsTable.lang} code={readingsTable.code} />
+
+## 3. Procesar
+
+Antes de guardar nada, un nodo de JavaScript revisa que estén las cuatro variables y que cada valor sea posible (por ejemplo, humedad entre 0 y 100 %). **Un solo valor inválido frena toda la carga**: es preferible un aviso de falla antes que datos dudosos guardados en silencio.
+
+<NotebookWindow filename={validation.file} lang={validation.lang} code={validation.code} />
+
+Las lecturas válidas se guardan con *upsert*: si una corrida se repite, actualiza las horas que ya estaban en lugar de duplicarlas. PostgreSQL es la fuente principal y Google Sheets, una copia para ver y compartir los datos.
+
+![Flujo principal en n8n: consulta, validación, guardado en PostgreSQL y copia a Google Sheets, evaluación de la lluvia y, si corresponde, aviso por Telegram y registro de la alerta.](../../../assets/projects/alerta-lluvia-cordoba/flujo.png)
+
+## 4. Analizar
+
+La decisión de avisar la toma una consulta SQL: suma la lluvia prevista para las próximas {rule.windowHours} horas y la compara con un umbral de **{rule.thresholdMm} mm**. Además, no avisa si ya se envió una alerta en las últimas {rule.cooldownHours} horas, para no saturar de notificaciones.
+
+<NotebookWindow filename={evaluateRain.file} lang={evaluateRain.lang} code={evaluateRain.code} />
+
+La alerta se registra en la base **después** de enviarla. Si Telegram falla, no queda registrada y la próxima corrida vuelve a intentarlo.
+
+## 5. Compartir
+
+El aviso llega por un [bot de Telegram](https://t.me/lluviacordobabot) con la lluvia prevista y el umbral. Para probarlo de punta a punta, se bajó el umbral a 0 mm y se forzó el envío:
+
+![Mensaje del bot en Telegram: "Lluvia fuerte prevista en Córdoba. Próximas 6 horas: 0 mm (umbral: 0 mm)", con la aclaración de que es una estimación de modelo y no reemplaza las alertas del SMN.](../../../assets/projects/alerta-lluvia-cordoba/telegram_alerta.png)
+
+Un segundo flujo avisa por Telegram cuando el principal falla, con el nombre del flujo, el nodo y el error. Sin él, una falla se vería igual que un día sin lluvia: silencio. Se probó con una latitud inválida (999) en la consulta a la API, y llegó el aviso de falla.
+
+![Flujo de aviso de fallas en n8n: un disparador de error conectado a un mensaje de Telegram.](../../../assets/projects/alerta-lluvia-cordoba/aviso_fallas.png)
+
+## 6. Actuar
+
+La noche del 29 de diciembre de 2026 hubo tormenta en Córdoba y el sistema no avisó. Al revisar los datos, el *pipeline* había funcionado bien: lo que falló fue el pronóstico para ese punto.
+
+<BarChart
+  client:visible
+  lang="es"
+  title="La noche de la tormenta, el pronóstico estaba muy por debajo del umbral"
+  summary="Lluvia prevista para las 6 horas siguientes a las 20:22 del 29/12/2026, frente al umbral de aviso, en milímetros."
+  data={stormChart('es')}
+  format="decimal1"
+  labels={{ category: 'Medida', value: 'Milímetros', tableToggle: 'Ver los datos en una tabla' }}
+  source={{ label: 'README del repositorio, "Caso real: la tormenta del 29/12/2026"', href: source.repo }}
+/>
+
+El pronóstico daba 0 mm entre las 19 y las 21. **Bajar el umbral no lo resolvía**: hacen falta otras señales, más puntos de la ciudad y lluvia medida. Por eso, los próximos pasos son:
+
+- Sumar probabilidad de lluvia y código de tiempo.
+- Consultar varios puntos de la ciudad.
+- Comparar el pronóstico con la lluvia medida por estaciones.
+- Poder seleccionar otras localidades.
+- Conectar los datos con Power BI para analizarlos.
+- Ampliar el proyecto con un posible modelo de predicción de inundaciones.
+
+<Callout title="Limitaciones">
+Los valores provienen de modelos meteorológicos, no de pluviómetros, y se consulta un solo punto para toda la ciudad. El umbral de 15 mm en 6 horas es un punto de partida, sin calibrar. Además, corre en una PC personal: si está apagada, no hay avisos.
+</Callout>

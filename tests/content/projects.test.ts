@@ -37,7 +37,7 @@ describe('contenido de proyectos', () => {
     files.es.forEach((f) => expect(f).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*\.mdx$/));
   });
 
-  describe.each(all)('$lang/$file', ({ lang, frontmatter, body }) => {
+  describe.each(all)('$lang/$file', ({ lang, file, frontmatter, body }) => {
     it('el frontmatter cumple el esquema', () => {
       const result = projectSchema.safeParse(frontmatter);
       expect(result.success ? [] : result.error.issues).toEqual([]);
@@ -65,11 +65,19 @@ describe('contenido de proyectos', () => {
       );
     });
 
-    it('las celdas de notebook muestran código y salida reales (vienen de src/data/code)', () => {
+    it('las ventanas de código muestran código real (de src/data/code) y, si hay salida, también viene de ahí', () => {
       const cells = [...body.matchAll(/<NotebookWindow\b[^>]*/g)].map((m) => m[0]);
       cells.forEach((tag) => {
         expect(tag).toMatch(/code=\{\w+\.code\}/);
-        expect(tag).toMatch(/output=\{\w+\.output\}/);
+        if (tag.includes('output=')) expect(tag).toMatch(/output=\{\w+\.output\}/);
+      });
+    });
+
+    it('las imágenes del cuerpo salen de src/assets/projects/<slug>/ y tienen texto alternativo', () => {
+      const images = [...body.matchAll(/!\[([^\]]*)\]\(([^)]+)\)/g)];
+      images.forEach(([, alt, path]) => {
+        expect(alt.length).toBeGreaterThan(20);
+        expect(path).toMatch(new RegExp(`^\\.\\./\\.\\./\\.\\./assets/projects/${file.replace('.mdx', '')}/`));
       });
     });
 
